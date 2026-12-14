@@ -1113,10 +1113,14 @@ const Fx = Math.PI / 180;
       const l = a[r][1];
       if (this.reenterOrbital) {
         this.tgtPos.copy(a.s1[0].pos).multiplyScalar(this.zoomK);
-        this.tgtLook.copy(a.s1[0].look);
+        if (this.reenterPhase === 1) {
+          this.tgtLook.set(0, 1.55, 0);
+        } else {
+          this.tgtLook.copy(a.s1[0].look);
+        }
         this.tgtFov = a.s1[0].fov;
         this.starMesh.visible = true;
-        this.starMat.opacity = 1;
+        this.starMat.opacity = this.reenterPhase === 1 ? 0 : 1;
       } else {
         this.tgtPos.copy(o.pos).lerp(l.pos, s).multiplyScalar(this.zoomK);
         this.tgtLook.copy(o.look).lerp(l.look, s);
@@ -1152,7 +1156,7 @@ const Fx = Math.PI / 180;
         e.position.y = e.userData.baseY * (r === 's7' ? 1 : 0.15 + d * 0.85);
         e.material.opacity = r === 's7' ? 0 : 0.96;
       });
-      this.heroTurbine.visible = !this.reenterOrbital && (r === 's7' || r === 's8');
+      this.heroTurbine.visible = false;
       const p = r === 's8' ? 1 - Vx(i, 0.65, 1) * 0.35 : 1;
       this.heroTurbine.scale.setScalar(p * 1.35);
       this.lines.forEach((e) => {
@@ -4400,22 +4404,32 @@ const Fx = Math.PI / 180;
     const loopToTitle = (0, e.useCallback)(() => {
       if (warpPhase > 0) return;
       setWarpPhase(1);
+      window.dispatchEvent(new CustomEvent('rx-reenter-phase', { detail: 1 }));
       if (window.__world) {
         window.__world.reenterOrbital = true;
+        window.__world.reenterPhase = 1;
       }
-      setTimeout(() => setWarpPhase(2), 340);
+      setTimeout(() => {
+        setWarpPhase(2);
+        window.dispatchEvent(new CustomEvent('rx-reenter-phase', { detail: 2 }));
+        if (window.__world) {
+          window.__world.reenterPhase = 2;
+        }
+      }, 540);
       setTimeout(() => {
         if (window.__world) {
           window.__world.reenterOrbital = false;
+          window.__world.reenterPhase = 0;
         }
+        window.dispatchEvent(new CustomEvent('rx-reenter-phase', { detail: 0 }));
         if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
           window.__lenis.scrollTo(0, { immediate: true });
         } else {
           window.scrollTo(0, 0);
         }
         window.dispatchEvent(new CustomEvent('rx-hero-reenter'));
-        setTimeout(() => setWarpPhase(0), 200);
-      }, 920);
+        setTimeout(() => setWarpPhase(0), 180);
+      }, 1160);
     }, [warpPhase]);
     (0, e.useEffect)(() => {
       let acc = 0;
@@ -4444,21 +4458,8 @@ const Fx = Math.PI / 180;
       ref: t,
       'data-testid': 'scene-08-pull-back-cta',
       className: 'relative',
-      style: { zIndex: 20 },
+      style: { zIndex: 20, background: '#080A0E' },
       children: [
-        warpPhase > 0 &&
-          (0, B.jsx)('div', {
-            style: {
-              position: 'fixed',
-              inset: 0,
-              zIndex: 8,
-              pointerEvents: 'none',
-              background:
-                'radial-gradient(circle at 50% 108%, rgba(240,94,27,0.22) 0%, rgba(16,28,48,0.35) 38%, rgba(7,9,14,0.84) 76%)',
-              opacity: warpPhase >= 1 ? 1 : 0,
-              transition: 'opacity 0.42s cubic-bezier(0.2, 0, 0, 1)',
-            },
-          }),
         (0, B.jsx)('div', {
           style: {
             minHeight: '92vh',
@@ -4469,10 +4470,10 @@ const Fx = Math.PI / 180;
             textAlign: 'center',
             padding: '120px 24px 84px',
             position: 'relative',
-            opacity: warpPhase >= 1 ? 0 : 1,
+            opacity: warpPhase >= 2 ? 0 : 1,
             transform: warpPhase >= 2 ? 'translateY(-40px)' : 'translateY(0)',
             transition:
-              'opacity 0.35s cubic-bezier(0.2, 0, 0, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)',
+              'opacity 0.42s cubic-bezier(0.2, 0, 0, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1)',
           },
           children: (0, B.jsxs)(bu.div, {
             initial: { opacity: 0, y: 28 },
@@ -4486,8 +4487,6 @@ const Fx = Math.PI / 180;
               borderBottom: '1px solid rgba(255,255,255,0.14)',
               padding: '56px 24px',
               position: 'relative',
-              background:
-                'radial-gradient(ellipse at center, rgba(8,10,14,0.68) 0%, rgba(8,10,14,0.25) 68%, transparent 100%)',
             },
             children: [
               (0, B.jsx)('p', {
@@ -4785,6 +4784,12 @@ const Fx = Math.PI / 180;
       layersLit: [false, false, false, false],
       white: false,
     });
+    const [rp, srp] = (0, e.useState)(0);
+    (0, e.useEffect)(() => {
+      const onP = (ev) => srp(ev.detail || 0);
+      window.addEventListener('rx-reenter-phase', onP);
+      return () => window.removeEventListener('rx-reenter-phase', onP);
+    }, []);
     (0, e.useEffect)(() => {
       const e = new Yx(t.current, (e) => {
         f({
@@ -4851,16 +4856,20 @@ const Fx = Math.PI / 180;
           className: 'fixed inset-0 z-[9] bg-stage pointer-events-none',
           style: {
             opacity: 0,
-            display: p.section === 's6' || p.section === 's8' ? 'none' : 'block',
+            display:
+              p.section === 's5' || p.section === 's6' || p.section === 's7' || p.section === 's8'
+                ? 'none'
+                : 'block',
           },
           'data-testid': 'stage-invert-overlay',
         }),
         (0, B.jsx)('canvas', {
           ref: t,
           'data-testid': 'hero-threejs-globe-canvas',
-          className: 'fixed inset-0 z-10 pointer-events-none',
+          className: 'fixed inset-0 pointer-events-none',
           style: {
-            opacity: p.section === 's5' ? 0 : 1,
+            zIndex: rp > 0 ? 40 : 10,
+            opacity: p.section === 's5' && rp === 0 ? 0 : 1,
             transition: 'opacity 0.4s ease',
           },
         }),
