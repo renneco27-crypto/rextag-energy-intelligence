@@ -384,6 +384,7 @@ def join_children_into(parent_obj):
             bpy.ops.object.join()
         merged = bpy.context.view_layer.objects.active
         bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM')
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
         bpy.context.scene.cursor.location = parent_obj.location
         bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
         name = parent_obj.name
