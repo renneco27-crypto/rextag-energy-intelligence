@@ -1,14 +1,14 @@
 {
   "app.js": {
-    "mtime": 1797264341.4821017,
-    "seen": 1797264402.1785939,
-    "ast_hash": "d698c2d367cad8b6ec95bf1a7854a564",
+    "mtime": 1797265105.8986971,
+    "seen": 1797265144.2035646,
+    "ast_hash": "25cad483bb625998aff0d131cda581b9",
     "semantic_hash": ""
   },
   "ASSETS_MANIFEST.md": {
-    "mtime": 1797259528.0289545,
-    "seen": 1797259536.0122187,
-    "ast_hash": "462c929fc5a9510a3df11f453625470c",
+    "mtime": 1797264945.2285852,
+    "seen": 1797265144.2035646,
+    "ast_hash": "337c9d2e79a20f43c826f8b5655da48c",
     "semantic_hash": ""
   },
   "SYMBOL_GRAPH.md": {

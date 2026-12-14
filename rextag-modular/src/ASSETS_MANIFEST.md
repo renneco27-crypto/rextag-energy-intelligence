@@ -19,12 +19,4 @@ Auto-extracted metadata for all offline Base64 assets cached in `data-payload.js
 | `/assets/images/rextag/world-map.webp` | `image/webp` | 57.1 KB | 1 URL alias(es) |
 | `/assets/images/rextag/ind-telecom.webp` | `image/webp` | 38.7 KB | 1 URL alias(es) |
 | `/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092` | `text/javascript` | 31.1 KB | 2 URL alias(es) |
-| `/assets/logos/rextag-logo.svg` | `image/svg+xml` | 30.5 KB | 2 URL alias(es) |
-| `/assets/logos/rextag-logo-light.svg` | `image/svg+xml` | 30.5 KB | 2 URL alias(es) |
 | `/assets/images/rextag/ind-upstream.webp` | `image/webp` | 30.0 KB | 1 URL alias(es) |
-| `/assets/logos/phillips.png` | `image/png` | 7.9 KB | 2 URL alias(es) |
-| `/assets/logos/marathon.png` | `image/png` | 7.6 KB | 2 URL alias(es) |
-| `/assets/logos/energy_1.png` | `image/png` | 5.6 KB | 2 URL alias(es) |
-| `/assets/logos/embridge_1.png` | `image/png` | 5.0 KB | 2 URL alias(es) |
-| `/assets/logos/enterprise.png` | `image/png` | 4.6 KB | 2 URL alias(es) |
-| `/assets/logos/rextag-hero.svg` | `image/svg+xml` | 2.2 KB | 2 URL alias(es) |
