@@ -148,7 +148,7 @@ window.__RX_SITE_PAYLOAD = {
       gap: 20px;
     }
 
-    /* Official Rextag Logo */
+    /* Official Vebtag Logo */
     .brand {
       display: flex;
       flex-direction: column;
@@ -794,7 +794,7 @@ window.__RX_SITE_PAYLOAD = {
     }
 
     /* ==========================================================================
-       5. FLOATING "ASK REXTAG ASSISTANT!" WIDGET
+       5. FLOATING "ASK VEBTAG ASSISTANT!" WIDGET
        ========================================================================== */
     .assistant-launcher-wrap {
       position: fixed;
@@ -1696,7 +1696,7 @@ window.__RX_SITE_PAYLOAD = {
 
 /* RX_2026_DESIGN_SYSTEM_START */
 /* ==========================================================================
-   REXTAG 2026 DESIGN SYSTEM (Exosat Onest + Geist Mono · M3 Expressive · MWG)
+   VEBTAG 2026 DESIGN SYSTEM (Exosat Onest + Geist Mono · M3 Expressive · MWG)
    ========================================================================== */
 :host {
   display: block;
@@ -2835,7 +2835,7 @@ window.__RX_SITE_PAYLOAD = {
   color: var(--rx-ink-muted);
 }
 
-/* PANEL 04: ENERGY DATALINK DELIVERY SHELL */
+/* PANEL 04: VEBTAG DATAGRID DELIVERY SHELL */
 .rx-delivery-shell {
   background: #0A0C10;
   color: #FFFFFF;
@@ -3418,8 +3418,8 @@ window.__RX_SITE_PAYLOAD = {
 
     <!-- 1. TOP NAVIGATION BAR -->
     <header class="navbar">
-      <!-- Official Rextag SVG Logo (Dark-Mode Adapted with Crimson X Notch) -->
-      <a href="#top" class="brand" aria-label="Rextag Home">
+      <!-- Official Vebtag SVG Logo (Dark-Mode Adapted with Crimson X Notch) -->
+      <a href="#top" class="brand" aria-label="Vebtag Home">
         <svg class="brand-svg" viewBox="0 0 280 56" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Outer skewed rounded white frame -->
           <path
@@ -3479,7 +3479,7 @@ window.__RX_SITE_PAYLOAD = {
               <a href="#industries">Market Forecasting</a>
             </div>
           </li>
-          <li class="nav-item"><a href="#industries" class="nav-link">Energy Datalink</a></li>
+          <li class="nav-item"><a href="#industries" class="nav-link">Vebtag DataGrid</a></li>
           <li class="nav-item"><a href="#industries" class="nav-link">Printed Products</a></li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-link" aria-expanded="false">
@@ -3517,11 +3517,11 @@ window.__RX_SITE_PAYLOAD = {
           Login
         </button>
         <button type="button" class="btn-trial" onclick="openModal('trialModal')">Free Trial</button>
-        <a href="tel:2819389721" class="btn-phone">
+        <a href="tel:5550148920" class="btn-phone">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
             <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/>
           </svg>
-          (281) 938-9721
+          (555) 014-8920
         </a>
       </div>
 
@@ -3669,7 +3669,7 @@ window.__RX_SITE_PAYLOAD = {
 
 
 <!-- RX_RESEARCH_SECTIONS_HTML_START -->
-<!-- PANEL 02: 5 FLAGSHIP SOLUTIONS (From Rextag Sitemap & Product Overview) -->
+<!-- PANEL 02: 5 FLAGSHIP SOLUTIONS (From Vebtag Sitemap & Product Overview) -->
 
 <!-- RX_3D_LAYERS_START -->
 <section class="rx-sec rx-layers3d-sec" id="layers3d" aria-label="3D Infrastructure Layers">
@@ -3777,14 +3777,14 @@ window.__RX_SITE_PAYLOAD = {
   </div>
 </section>
 
-<!-- PANEL 04: ENERGY DATALINK & 5 DELIVERY FORMATS (Obsidian Sculpted Showcase) -->
-<section class="rx-sec rx-delivery-sec" id="delivery" aria-label="Energy DataLink Delivery Formats">
+<!-- PANEL 04: VEBTAG DATAGRID & 5 DELIVERY FORMATS (Obsidian Sculpted Showcase) -->
+<section class="rx-sec rx-delivery-sec" id="delivery" aria-label="Vebtag DataGrid Delivery Formats">
   <div class="rx-sec-inner">
     <div class="rx-delivery-shell">
       <div class="rx-delivery-head">
         <div>
-          <span class="rx-kicker rx-kicker-light">04 · ENERGY DATALINK™ &amp; DELIVERY</span>
-          <h2>Deploy Rextag data in your exact stack.</h2>
+          <span class="rx-kicker rx-kicker-light">04 · VEBTAG DATAGRID™ &amp; DELIVERY</span>
+          <h2>Deploy Vebtag data in your exact stack.</h2>
         </div>
         <div class="rx-delivery-cta-row">
           <button type="button" class="btn-primary-hero" onclick="openModal('trialModal')">Start Free Trial &rarr;</button>
@@ -3793,7 +3793,7 @@ window.__RX_SITE_PAYLOAD = {
       </div>
 
       <div class="rx-delivery-grid">
-        <div class="rx-del-item"><span class="rx-del-tag">WEB SAAS</span><h4>Energy DataLink™</h4><p>Browser-based GIS mapping, dynamic queries, and monthly dataset updates.</p></div>
+        <div class="rx-del-item"><span class="rx-del-tag">WEB SAAS</span><h4>Vebtag DataGrid™</h4><p>Browser-based GIS mapping, dynamic queries, and monthly dataset updates.</p></div>
         <div class="rx-del-item"><span class="rx-del-tag">DESKTOP GIS</span><h4>Dynamic GIS Databases</h4><p>Downloadable ESRI File Geodatabases (.gdb) and Shapefiles ready for ArcGIS &amp; QGIS.</p></div>
         <div class="rx-del-item"><span class="rx-del-tag">LIVE STREAMS</span><h4>API Mapping Services</h4><p>Direct WMS, WFS, and REST vector endpoints for custom internal apps.</p></div>
         <div class="rx-del-item"><span class="rx-del-tag">ENTERPRISE</span><h4>SQL Server Connections</h4><p>Direct enterprise SQL feeds synced with ownership, capacity &amp; A&amp;D tables.</p></div>
@@ -3811,13 +3811,13 @@ window.__RX_SITE_PAYLOAD = {
 
 
   <!-- ========================================================================
-       5. FLOATING "ASK REXTAG ASSISTANT!" WIDGET
+       5. FLOATING "ASK VEBTAG ASSISTANT!" WIDGET
        ======================================================================== -->
   <div class="assistant-launcher-wrap">
     <button type="button" class="assistant-prompt" onclick="toggleChatPanel()">
-      Ask Rextag Assistant! <span aria-hidden="true"></span>
+      Ask Vebtag Assistant! <span aria-hidden="true"></span>
     </button>
-    <button type="button" class="assistant-fab" aria-label="Open Rextag Assistant" onclick="toggleChatPanel()">
+    <button type="button" class="assistant-fab" aria-label="Open Vebtag Assistant" onclick="toggleChatPanel()">
       <!-- Cute White Robot/Assistant Head SVG -->
       <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <line x1="18" y1="4" x2="18" y2="9" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
@@ -3832,11 +3832,11 @@ window.__RX_SITE_PAYLOAD = {
     </button>
   </div>
 
-  <!-- Mini Rextag Assistant Chat Panel -->
-  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Rextag Assistant Chat" style="width:320px;border-radius:12px;border:none;box-shadow:0 16px 48px rgba(0,0,0,0.28);background:#FFFFFF;">
+  <!-- Mini Vebtag Assistant Chat Panel -->
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Vebtag Assistant Chat" style="width:320px;border-radius:12px;border:none;box-shadow:0 16px 48px rgba(0,0,0,0.28);background:#FFFFFF;">
     <div class="chat-header" style="background:#F26700;border-bottom:none;padding:13px 16px;">
       <div class="chat-header-title" style="font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;text-transform:none;letter-spacing:0;color:#FFFFFF;">
-        Rextag Assistant
+        Vebtag Assistant
       </div>
       <button type="button" aria-label="Reset chat" title="Reset conversation" onclick="if(window.__rxWelcomeHtml)document.getElementById('chatMessages').innerHTML=window.__rxWelcomeHtml" style="color:rgba(255,255,255,0.92);display:inline-flex;align-items:center;padding:2px;">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
@@ -3848,9 +3848,9 @@ window.__RX_SITE_PAYLOAD = {
         <div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#475569;margin-top:4px;">Your guide to energy data &amp; infrastructure.</div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:4px;">
-        <button type="button" onclick="sendQuickChat('What data does Rextag provide?')" style="background:#FFFFFF;color:#334155;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;padding:10px 16px;border-radius:9999px;border:1px solid rgba(15,23,42,0.06);box-shadow:0 3px 12px rgba(15,23,42,0.08);text-align:left;transition:transform .15s ease,box-shadow .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 5px 16px rgba(15,23,42,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 12px rgba(15,23,42,0.08)'">What data does Rextag provide?</button>
-        <button type="button" onclick="sendQuickChat('How can Rextag improve my workflow?')" style="background:#FFFFFF;color:#334155;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;padding:10px 16px;border-radius:9999px;border:1px solid rgba(15,23,42,0.06);box-shadow:0 3px 12px rgba(15,23,42,0.08);text-align:left;transition:transform .15s ease,box-shadow .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 5px 16px rgba(15,23,42,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 12px rgba(15,23,42,0.08)'">How can Rextag improve my workflow?</button>
-        <button type="button" onclick="sendQuickChat('What is the Energy DataLink platform?')" style="background:#FFFFFF;color:#334155;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;padding:10px 16px;border-radius:9999px;border:1px solid rgba(15,23,42,0.06);box-shadow:0 3px 12px rgba(15,23,42,0.08);text-align:left;transition:transform .15s ease,box-shadow .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 5px 16px rgba(15,23,42,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 12px rgba(15,23,42,0.08)'">What is the Energy DataLink platform?</button>
+        <button type="button" onclick="sendQuickChat('What data does Vebtag provide?')" style="background:#FFFFFF;color:#334155;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;padding:10px 16px;border-radius:9999px;border:1px solid rgba(15,23,42,0.06);box-shadow:0 3px 12px rgba(15,23,42,0.08);text-align:left;transition:transform .15s ease,box-shadow .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 5px 16px rgba(15,23,42,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 12px rgba(15,23,42,0.08)'">What data does Vebtag provide?</button>
+        <button type="button" onclick="sendQuickChat('How can Vebtag improve my workflow?')" style="background:#FFFFFF;color:#334155;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;padding:10px 16px;border-radius:9999px;border:1px solid rgba(15,23,42,0.06);box-shadow:0 3px 12px rgba(15,23,42,0.08);text-align:left;transition:transform .15s ease,box-shadow .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 5px 16px rgba(15,23,42,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 12px rgba(15,23,42,0.08)'">How can Vebtag improve my workflow?</button>
+        <button type="button" onclick="sendQuickChat('What is the Vebtag DataGrid platform?')" style="background:#FFFFFF;color:#334155;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;padding:10px 16px;border-radius:9999px;border:1px solid rgba(15,23,42,0.06);box-shadow:0 3px 12px rgba(15,23,42,0.08);text-align:left;transition:transform .15s ease,box-shadow .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 5px 16px rgba(15,23,42,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 12px rgba(15,23,42,0.08)'">What is the Vebtag DataGrid platform?</button>
       </div>
     </div>
     <form class="chat-input-row" onsubmit="handleChatSubmit(event)" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#FFFFFF;border-top:1px solid #EEF1F5;">
@@ -3867,13 +3867,13 @@ window.__RX_SITE_PAYLOAD = {
        ======================================================================== -->
   <div class="mobile-drawer" id="mobileDrawer">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span style="font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;color:#fff;">REXTAG</span>
+      <span style="font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;color:#fff;">VEBTAG</span>
       <button type="button" class="modal-close" onclick="toggleMobileDrawer()" style="font-size:22px;">✕</button>
     </div>
     <ul class="mobile-drawer-links">
       <li><a href="#industries" onclick="toggleMobileDrawer()">GIS Data</a></li>
       <li><a href="#industries" onclick="toggleMobileDrawer()">Analytics</a></li>
-      <li><a href="#industries" onclick="toggleMobileDrawer()">Energy Datalink</a></li>
+      <li><a href="#industries" onclick="toggleMobileDrawer()">Vebtag DataGrid</a></li>
       <li><a href="#industries" onclick="toggleMobileDrawer()">Printed Products</a></li>
       <li><a href="#industries" onclick="toggleMobileDrawer()">Services</a></li>
       <li><a href="#industries" onclick="toggleMobileDrawer()">About Us</a></li>
@@ -3892,7 +3892,7 @@ window.__RX_SITE_PAYLOAD = {
         <button type="button" class="modal-close" onclick="closeModal('trialModal')">✕</button>
       </div>
       <div class="modal-body">
-        <p style="margin-bottom:16px;">Get full access to Rextag's Energy DataLink and global GIS infrastructure layers for 14 days.</p>
+        <p style="margin-bottom:16px;">Get full access to Vebtag's Vebtag DataGrid and global GIS infrastructure layers for 14 days.</p>
         <form onsubmit="handleTrialSubmit(event)">
           <div class="form-group">
             <label for="trialName">Full Name</label>
@@ -3915,7 +3915,7 @@ window.__RX_SITE_PAYLOAD = {
           <button type="submit" class="modal-submit">Request Free Trial Access</button>
         </form>
         <div id="trialFeedback" style="display:none;margin-top:12px;padding:10px;border-radius:4px;background:rgba(34,197,94,0.15);color:#86EFAC;font-size:13px;">
-          Thank you! Your Rextag Free Trial credentials are being provisioned and will arrive shortly.
+          Thank you! Your Vebtag Free Trial credentials are being provisioned and will arrive shortly.
         </div>
       </div>
     </div>
@@ -3925,7 +3925,7 @@ window.__RX_SITE_PAYLOAD = {
   <div class="modal-backdrop" id="demoModal" onclick="closeModalBackdrop(event, 'demoModal')">
     <div class="modal-box" style="max-width:600px;">
       <div class="modal-header">
-        <h3>Rextag Platform Demo</h3>
+        <h3>Vebtag Platform Demo</h3>
         <button type="button" class="modal-close" onclick="closeModal('demoModal')">✕</button>
       </div>
       <div class="modal-body">
@@ -3949,7 +3949,7 @@ window.__RX_SITE_PAYLOAD = {
   <div class="modal-backdrop" id="loginModal" onclick="closeModalBackdrop(event, 'loginModal')">
     <div class="modal-box" style="max-width:420px;">
       <div class="modal-header">
-        <h3>Energy DataLink Login</h3>
+        <h3>Vebtag DataGrid Login</h3>
         <button type="button" class="modal-close" onclick="closeModal('loginModal')">✕</button>
       </div>
       <div class="modal-body">
@@ -3998,7 +3998,7 @@ window.__RX_SITE_PAYLOAD = {
   <div class="rx-map-backdrop" id="rxMapBackdrop"></div>
   <aside class="rx-map-rail" aria-label="Regional Coverage Rail">
     <div class="rx-map-rail-meta" aria-hidden="true">
-      <strong>REXTAG · GIS</strong>
+      <strong>VEBTAG · GIS</strong>
     </div>
   </aside>
   <div class="rx-map-card" role="dialog" aria-modal="true" aria-labelledby="rxMapCardTitle">
@@ -4234,7 +4234,7 @@ window.__rxWelcomeHtml=S.getElementById('chatMessages').innerHTML;
     }
 
     /**
-     * 4. Interactive Rextag Assistant Chat Widget
+     * 4. Interactive Vebtag Assistant Chat Widget
      */
     function toggleChatPanel() {
       S.getElementById('chatPanel').classList.toggle('open');
@@ -4252,15 +4252,15 @@ window.__rxWelcomeHtml=S.getElementById('chatMessages').innerHTML;
     function getBotReply(msg) {
       const q = msg.toLowerCase();
       if (q.includes('pipeline') || q.includes('coverage')) {
-        return 'Rextag maintains millions of verified pipeline, facility, and grid records spanning 120+ countries, updated continuously.';
+        return 'Vebtag maintains millions of verified pipeline, facility, and grid records spanning 120+ countries, updated continuously.';
       }
       if (q.includes('price') || q.includes('pricing') || q.includes('trial')) {
-        return 'We offer flexible enterprise licenses and a 14-day Free Trial of Energy DataLink. Click "Free Trial" in the top bar to get started!';
+        return 'We offer flexible enterprise licenses and a 14-day Free Trial of Vebtag DataGrid. Click "Free Trial" in the top bar to get started!';
       }
       if (q.includes('gis') || q.includes('dataset')) {
         return 'Our GIS layers cover Upstream, Midstream, Downstream, Power & Renewables, and Telecom in Shapefile, Geodatabase, GeoJSON, and API formats.';
       }
-      return 'Thanks for reaching out! You can call our data specialists directly at (281) 938-9721 or start a Free Trial for instant access.';
+      return 'Thanks for reaching out! You can call our data specialists directly at (555) 014-8920 or start a Free Trial for instant access.';
     }
 
     function sendQuickChat(text) {
@@ -4300,7 +4300,7 @@ if(typeof renderDottedWorldMap==='function')window.renderDottedWorldMap=renderDo
 if(typeof sendQuickChat==='function')window.sendQuickChat=sendQuickChat;
 if(typeof toggleChatPanel==='function')window.toggleChatPanel=toggleChatPanel;
 if(typeof toggleMobileDrawer==='function')window.toggleMobileDrawer=toggleMobileDrawer;
-window.resetChat=function(){const m=S.getElementById('chatMessages');if(m){m.innerHTML='<div class="chat-welcome"><div class="chat-welcome-title">Welcome &#128075;</div><div class="chat-welcome-sub">How can we help you explore Rextag energy data today?</div></div>';}};
+window.resetChat=function(){const m=S.getElementById('chatMessages');if(m){m.innerHTML='<div class="chat-welcome"><div class="chat-welcome-title">Welcome &#128075;</div><div class="chat-welcome-sub">How can we help you explore Vebtag energy data today?</div></div>';}};
 
 
 /* RX_MAP_JS_START */

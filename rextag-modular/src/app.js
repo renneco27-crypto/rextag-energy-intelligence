@@ -1734,23 +1734,23 @@ const Fx = Math.PI / 180;
         items: [
           {
             l: 'Product Overview',
-            d: 'Full Energy DataLink capabilities & formats',
-            h: 'https://rextag.com/pages/product-overview',
+            d: 'Full Vebtag DataGrid capabilities & formats',
+            s: 's5',
           },
           {
             l: 'U.S. Wall Maps & Map Books',
             d: 'Printed regional & national infrastructure maps',
-            h: 'https://rextag.com/collections/u-s-wall-maps',
+            s: 's5',
           },
           {
             l: 'Gas Informational Postings',
             d: 'Live FERC pipeline bulletin & capacity data',
-            h: 'https://rextag.com/pages/natural-gas-pipelines-informational-postings-unofficial',
+            s: 's5',
           },
           {
             l: 'O&G Production Data',
             d: 'Historical well completions & basin output',
-            h: 'https://rextag.com/pages/oil-gas-production',
+            s: 's5',
           },
         ],
       },
@@ -1765,7 +1765,7 @@ const Fx = Math.PI / 180;
         m: 'GIS DATA',
       },
       {
-        k: 'ENERGY DATALINK',
+        k: 'VEBTAG DATAGRID',
         s: 's7',
       },
       {
@@ -1774,7 +1774,7 @@ const Fx = Math.PI / 180;
       },
       {
         k: 'CONTACT',
-        h: 'https://rextag.com/pages/contact-us',
+        s: 's8',
       },
     ];
     return (0, B.jsxs)('header', {
@@ -1794,8 +1794,8 @@ const Fx = Math.PI / 180;
           },
           children: [
             (0, B.jsxs)('a', {
-              href: 'tel:2819389721',
-              'data-testid': 'brand-logo-rextag',
+              href: 'tel:5550148920',
+              'data-testid': 'brand-logo-vebtag',
               className:
                 'flex items-center gap-2 shrink-0 whitespace-nowrap font-mono text-[11px] tracking-[0.18em] uppercase transition-colors ' +
                 (n ? 'text-ink hover:text-slate-600' : 'text-bone/90 hover:text-white'),
@@ -1804,7 +1804,7 @@ const Fx = Math.PI / 180;
                   className: 'h-1.5 w-1.5 rounded-full bg-pipe shrink-0',
                 }),
                 (0, B.jsx)('span', {
-                  children: '(281) 938-9721',
+                  children: '(555) 014-8920',
                 }),
               ],
             }),
@@ -1967,9 +1967,11 @@ const Fx = Math.PI / 180;
               className: 'flex items-center gap-3',
               children: [
                 (0, B.jsxs)('a', {
-                  href: 'https://rextag.com/pages/contact-us',
-                  target: '_blank',
-                  rel: 'noreferrer',
+                  href: '#s8',
+                  onClick: (ev) => {
+                    ev.preventDefault();
+                    go('s8');
+                  },
                   'data-testid': 'nav-cta-start-free-trial',
                   'data-no-drag': true,
                   style: {
@@ -2163,51 +2165,57 @@ const Fx = Math.PI / 180;
                                 ease: [0.16, 1, 0.3, 1],
                               },
                         children: (0, B.jsxs)('svg', {
-                          viewBox: '0 0 400 90',
+                          viewBox: '0 0 420 90',
                           xmlns: 'http://www.w3.org/2000/svg',
                           role: 'img',
-                          'aria-label': 'Rextag',
-                          width: '400',
+                          'aria-label': 'Vebtag',
+                          width: '420',
                           height: '90',
                           style: {
                             width: 'clamp(280px,34vw,490px)',
-                            height: 'clamp(63px,7.65vw,110.25px)',
+                            height: 'clamp(60px,7.3vw,105px)',
                             display: 'block',
                             flexShrink: 0,
                           },
                           children: [
-                          (0, B.jsx)('path', {
-                            d: 'M380.51,0H108.59A27.56,27.56,0,0,1,119.5,9.62H382.27c8,0,9.12,2.3,7.11,9.81L378.59,59.58c-4.14,15.41-7.83,19-24,19H107.12c-6.38,0-8.63-.76-12-5.57L80.69,52.47c-.24-.33-.57-.59-.88-1q30.33-5.78,35.7-24.95a21,21,0,0,0,.85-5.5c0-16.6-23.48-21-36.12-21H37.66q-14,0-17.77,14.08L0,88.15H15.89a18.35,18.35,0,0,0,7.48-1.7A18.25,18.25,0,0,0,33.8,74.07L47.93,21.16c1.21-4.72,4.24-7.08,9-7.08H76.28c7.73,0,11.59,2.94,11.59,8.76a14.51,14.51,0,0,1-.58,3.68Q83.92,38.76,69.68,38.78h-8.5c-5.06,0-8.27,2.55-9.66,7.65L49.8,52.88,68.69,79.66c4.19,5.94,10.89,8.49,20.66,8.49H354.57c21.32,0,27.64-5.42,33.12-25.4l10.48-39C402.93,6.09,398.85,0,380.51,0',
-                            style: {
+                            (0, B.jsx)('rect', {
+                              x: '6',
+                              y: '8',
+                              width: '408',
+                              height: '74',
+                              rx: '14',
+                              fill: 'none',
+                              stroke: 'rgba(244,246,250,0.28)',
+                              strokeWidth: '2',
+                            }),
+                            (0, B.jsx)('polygon', {
+                              points: '34,20 50,20 65,60 80,20 96,20 73,72 57,72',
                               fill: '#F4F6FA',
-                            },
-                          }),
-                          (0, B.jsx)('path', {
-                            d: 'M141.91,27.78H158a16.38,16.38,0,0,0,3.9-.45c2.76-.67,4.34-1.79,4.75-3.39l1-3.82H131.44q-7.59,0-9.67,7.66L111,68h44.68c10.33,0,16.3,0,25.67-7.66l11.16-9.19,2.29,3.22,6.8,9.64c2.06,2.84,4.75,4,8.44,4h12.06L203.8,42.18l13.72-10.93c4.37-3.16,7.16-3.47,13.09-3.47h9.51L229.33,68H238a10.47,10.47,0,0,0,4.15-.93,9.53,9.53,0,0,0,5.59-6.73l8.73-32.59h13.49c5,0,7.94-1.27,8.64-3.84l1.08-3.82H231.52c-10.31,0-15.22-.89-25.61,7.66L169.34,57.06c-4.1,2.84-7.58,3.31-12.82,3.31H129.33l2.55-9.58A4.61,4.61,0,0,1,136.77,47H149a16.88,16.88,0,0,0,3.89-.45c2.77-.68,4.36-1.81,4.77-3.37l1-3.84H134.94L137,31.62a4.62,4.62,0,0,1,4.9-3.84',
-                            style: {
+                            }),
+                            (0, B.jsx)('polygon', {
+                              points: '52,20 66,20 58,38 45,38',
+                              fill: '#D94E0F',
+                            }),
+                            (0, B.jsx)('text', {
+                              x: '104',
+                              y: '68',
                               fill: '#F4F6FA',
-                            },
-                          }),
-                          (0, B.jsx)('path', {
-                            d: 'M262.1,68c4.95,0,8.71-2,12.72-4.51l22.64-13.69,3.4,18.2h7.29q6.77,0,6.76-6.13a10.46,10.46,0,0,0-.09-1.53l-7.51-40.25H294.06c-5,0-10.07,3.67-12.72,7.66L254.43,68Zm32-36.41,3.21,17.15-15.66,1.52Z',
-                            style: {
-                              fill: '#F4F6FA',
-                            },
-                          }),
-                          (0, B.jsx)('path', {
-                            d: 'M333.86,43.14Q336.42,33.9,346.2,30a27.72,27.72,0,0,1,10.95-2.24c4.35.06,7.18.06,10.44,0,5.17-.06,8.08-1.33,8.74-3.84l1-3.82H358.17a59.73,59.73,0,0,0-18.72,3.15q-18,5.88-21.92,19.87L317,45a15.78,15.78,0,0,0-.53,4.2q0,10.13,10,15Q334.1,68,345.36,68h11.49a9.93,9.93,0,0,0,4.07-1,9.66,9.66,0,0,0,5.59-6.66l5.68-21.08h-8.64q-7.74,0-9.67,7.36l-2.6,9.88a4.64,4.64,0,0,1-4.91,3.84C337.14,60.37,333,56.3,333,48.1a11.3,11.3,0,0,1,.32-3.06Z',
-                            style: {
-                              fill: '#F4F6FA',
-                            },
-                          }),
-                          (0, B.jsx)('path', {
-                            d: 'M170.53,20.12l14,19.86,11.31-9-4.74-6.74c-2.08-2.95-4.79-4.13-8.55-4.13Z',
-                            style: {
-                              fill: '#E0282E',
-                            },
-                          }),
-                        ],
-                      }),
+                              style: {
+                                fontFamily: 'Onest, system-ui, sans-serif',
+                                fontWeight: 600,
+                                fontSize: '60px',
+                                letterSpacing: '0.09em',
+                              },
+                              children: 'EBTAG',
+                            }),
+                            (0, B.jsx)('circle', {
+                              cx: '388',
+                              cy: '63',
+                              r: '5.5',
+                              fill: '#D94E0F',
+                            }),
+                          ],
+                        }),
                     },
                     'logo-' + rk,
                   ),
@@ -2229,7 +2237,7 @@ const Fx = Math.PI / 180;
                       'mt-4 max-w-lg mx-auto text-xs sm:text-sm leading-relaxed text-slate-300',
                     'data-testid': 'hero-subline',
                     children:
-                      'GIS data, analytics and Energy DataLink for North American energy infrastructure — from wells to fiber.',
+                      'GIS data, analytics and Vebtag DataGrid for North American energy infrastructure — from wells to fiber.',
                   }),
                 ],
               }),
@@ -2259,51 +2267,29 @@ const Fx = Math.PI / 180;
                     gradient: false,
                     autoFill: true,
                     children: [
-                      {
-                        n: 'Phillips 66',
-                        s: '/assets/logos/phillips.png',
-                        h: '72px',
-                      },
-                      {
-                        n: 'Marathon',
-                        s: '/assets/logos/marathon.png',
-                        h: '68px',
-                      },
-                      {
-                        n: 'Energy Transfer',
-                        s: '/assets/logos/energy_1.png',
-                        h: '62px',
-                      },
-                      {
-                        n: 'Enbridge',
-                        s: '/assets/logos/embridge_1.png',
-                        h: '56px',
-                      },
-                      {
-                        n: 'Enterprise Products Partners L.P.',
-                        s: '/assets/logos/enterprise.png',
-                        h: '64px',
-                      },
-                    ].map((e) =>
+                      'APEX MIDSTREAM',
+                      'SOLARIS GRID',
+                      'NORTHSTAR PIPELINE',
+                      'CASCADIA POWER',
+                      'MERIDIAN LNG',
+                      'ATLAS FIBER',
+                    ].map((name) =>
                       (0, B.jsx)(
-                        'img',
+                        'span',
                         {
-                          src: e.s,
-                          alt: e.n,
-                          draggable: false,
                           style: {
-                            height: e.h,
-                            width: 'auto',
-                            maxWidth: '260px',
-                            objectFit: 'contain',
+                            fontFamily: 'Geist Mono, monospace',
+                            fontSize: '13px',
+                            fontWeight: 500,
+                            letterSpacing: '0.24em',
+                            color: 'rgba(244,246,250,0.68)',
                             marginRight: '72px',
-                            display: 'block',
-                            opacity: 0.96,
-                            filter:
-                              'grayscale(1) contrast(1.15) drop-shadow(0 2px 12px rgba(0,0,0,0.85))',
+                            display: 'inline-block',
+                            whiteSpace: 'nowrap',
                           },
+                          children: name,
                         },
-                        e.n,
+                        name,
                       ),
                     ),
                   }),
@@ -3382,7 +3368,7 @@ const Fx = Math.PI / 180;
   }
   const FS = [
     ['Owner', 'Permian Basin E&P'],
-    ['Operator', 'Rextag Verified'],
+    ['Operator', 'Vebtag Verified'],
     ['Status', 'Producing'],
     ['Output', '1,450 BOE/D'],
     ['Basin', 'Permian · TX'],
@@ -4191,7 +4177,7 @@ const Fx = Math.PI / 180;
     ],
     [
       'Rapid Issue Resolution',
-      'Direct access to Rextag GIS specialists for fast dataset corrections and custom queries.',
+      'Direct access to Vebtag GIS specialists for fast dataset corrections and custom queries.',
     ],
     [
       'Unlimited Training and Support',
@@ -4203,7 +4189,7 @@ const Fx = Math.PI / 180;
     ],
   ];
   const pb = [
-    'Energy DataLink™ (Web SaaS)',
+    'Vebtag DataGrid™ (Web SaaS)',
     'Dynamic GIS File Geodatabases',
     'WMS / WFS / REST API Services',
     'SQL Server Direct Connections',
@@ -4235,7 +4221,7 @@ const Fx = Math.PI / 180;
                 (0, B.jsx)('p', {
                   className:
                     'font-mono text-[10px] sm:text-xs tracking-[0.34em] text-slate-500 uppercase',
-                  children: '07 · Rextag Edge',
+                  children: '07 · Vebtag Edge',
                 }),
                 (0, B.jsxs)('h2', {
                   className:
@@ -4388,7 +4374,7 @@ const Fx = Math.PI / 180;
                         (0, B.jsx)('p', {
                           className:
                             'font-mono text-[10px] tracking-[0.3em] uppercase text-slate-400',
-                          children: 'Energy DataLink',
+                          children: 'Vebtag DataGrid',
                         }),
                         (0, B.jsx)('span', {
                           className: 'font-mono text-[9px] tracking-[0.2em] uppercase text-fiber',
@@ -4678,7 +4664,7 @@ const Fx = Math.PI / 180;
                   color: '#F5F4F0',
                   margin: '20px 0 18px',
                 },
-                children: ['See your network', (0, B.jsx)('br', {}), 'on Rextag.'],
+                children: ['See your network', (0, B.jsx)('br', {}), 'on Vebtag.'],
               }),
               (0, B.jsx)('p', {
                 style: {
@@ -4703,9 +4689,7 @@ const Fx = Math.PI / 180;
                 },
                 children: [
                   (0, B.jsx)('a', {
-                    href: 'https://rextag.com/pages/contact-us',
-                    target: '_blank',
-                    rel: 'noreferrer',
+                    href: '#s5',
                     'data-testid': 'cta-start-free-trial-primary',
                     style: {
                       background: '#F5F4F0',
@@ -4722,9 +4706,7 @@ const Fx = Math.PI / 180;
                     children: 'Start Free Trial →',
                   }),
                   (0, B.jsx)('a', {
-                    href: 'https://rextag.com/pages/product-overview',
-                    target: '_blank',
-                    rel: 'noreferrer',
+                    href: '#s5',
                     'data-testid': 'cta-schedule-demo-secondary',
                     style: {
                       color: 'rgba(245,244,240,0.82)',
@@ -4779,7 +4761,7 @@ const Fx = Math.PI / 180;
                       letterSpacing: '-0.05em',
                     },
                     children: [
-                      'REXTAG',
+                      'VEBTAG',
                       (0, B.jsx)('span', { style: { color: '#D94E0F' }, children: '.' }),
                     ],
                   }),
@@ -4820,7 +4802,7 @@ const Fx = Math.PI / 180;
                 },
                 children: [
                   (0, B.jsx)('span', {
-                    children: 'Houston, TX · Global Coverage 120+ Countries · (281) 938-9721',
+                    children: 'Houston, TX · Global Coverage 120+ Countries · (555) 014-8920',
                   }),
                   (0, B.jsx)('span', {
                     style: { color: '#D94E0F' },
