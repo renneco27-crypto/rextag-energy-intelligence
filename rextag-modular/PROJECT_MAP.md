@@ -9,12 +9,13 @@ Unpacked from `Rextag___Energy_Infrastructure_Inte (2).html` (14.98 MB) for safe
 - `helpers/helper-02.js` (1.1 KB) — Small inline helper script
 - `helpers/helper-03.js` (7.3 KB) — Small inline helper script
 - `helpers/helper-04.js` (1.1 KB) — Small inline helper script
-- `src/app.js` (96.7 KB) — Editable app code (split: after_threejs_webglrenderer)
+- `src/app.js` (175.3 KB) — Editable app code (webcrack unminified + Prettier (5,311 lines), split: after_threejs_webglrenderer)
 
 ## Files AI Should IGNORE (Heavy Data / Vendor / Auto-Built)
 - `data-payload.js` (13.64 MB) — Base64 offline asset cache
 - `vendor/vendor-prefix.js` (940.1 KB) — Minified vendor libraries
-- `app.bundle.js` (1.01 MB) — Auto-built bundle (run --rebuild after editing src/app.js)
+- `vendor/vendor-suffix.js` (0.1 KB) — Closing IIFE wrapper (do not edit)
+- `app.bundle.js` (1.09 MB) — Auto-built bundle (run --rebuild after editing src/app.js)
 - `payloads/rx-site-payload.js` (154.2 KB) — Static inline payload data
 
 ## Knowledge Graph (Graphify — Auto-Updated on Unpack & Rebuild)

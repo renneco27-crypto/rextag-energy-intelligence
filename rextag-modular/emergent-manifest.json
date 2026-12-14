@@ -15,7 +15,9 @@
       "bundle": "app.bundle.js",
       "vendor": "vendor/vendor-prefix.js",
       "app": "src/app.js",
-      "split_reason": "after_threejs_webglrenderer"
+      "suffix": "vendor/vendor-suffix.js",
+      "split_reason": "after_threejs_webglrenderer",
+      "format": "webcrack unminified + Prettier (5,311 lines)"
     }
   ],
   "inline_replacements": [
