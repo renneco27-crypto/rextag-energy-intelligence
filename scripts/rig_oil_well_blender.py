@@ -84,8 +84,8 @@ for f in bm_src.faces:
         discarded += 1
         continue
 
-    # Discard ALL bumpy/notched Meshy horsehead faces (x < -0.535) -> we replace with a 100% smooth sculpted beveled CNC horsehead!
-    if x < -0.535 and z > 0.12:
+    # Discard ALL bumpy/notched Meshy horsehead & walking beam faces -> we replace the ENTIRE Beam with a welded sculpted horsehead + hollow X-cross steel truss beam!
+    if (x < -0.52 and z > 0.12) or (-0.54 <= x <= 0.44 and z > 0.415) or (0.27 <= x <= 0.44 and z > 0.335):
         discarded += 1
         continue
     # Discard old thin torn bridle/rod sliver
@@ -96,16 +96,12 @@ for f in bm_src.faces:
     if 0.30 <= x <= 0.41 and 0.135 < z <= 0.335:
         discarded += 1
         continue
-    # Discard jagged outer counterweight crank plates (right green circle!) -> we replace with smooth curved beveled counterweights!
+    # Discard jagged outer counterweight crank plates -> replaced with smooth curved beveled counterweights!
     if (((x - 0.36)**2 + (z + 0.02)**2 < 0.235**2) or ((x - 0.30)**2 + (z - 0.04)**2 < 0.145**2)) and x > 0.17 and x < 0.56 and z > -0.265 and (z > -0.165 or x > 0.29) and abs(y) > 0.040:
         discarded += 1
         continue
 
-    # Walking beam + horsehead + equalizer tail
-    if (x < -0.52 and z > 0.145) or (-0.54 <= x <= 0.43 and z > 0.422) or (0.27 <= x <= 0.43 and z > 0.335):
-        part_faces[1].append(f.index)
-    else:
-        part_faces[0].append(f.index)
+    part_faces[0].append(f.index)
 
 print(f"Clean faces: Base={len(part_faces[0])}, Beam={len(part_faces[1])}, Replaced/Pruned={discarded}")
 
@@ -135,7 +131,10 @@ PIV_CRANK = Vector((0.36,  0.0, -0.02))
 PIV_PIT   = Vector((0.345, 0.0, 0.340))
 
 obj_base = build_submesh("Base", part_faces[0], Vector((0, 0, 0)))
-obj_beam = build_submesh("Beam", part_faces[1], PIV_BEAM)
+me_beam_empty = bpy.data.meshes.new("BeamEmptyMesh")
+obj_beam = bpy.data.objects.new("Beam", me_beam_empty)
+bpy.context.collection.objects.link(obj_beam)
+obj_beam.location = PIV_BEAM
 
 bpy.data.objects.remove(obj, do_unlink=True)
 bm_src.free()
@@ -280,9 +279,59 @@ def make_sculpted_horsehead(parent, piv_beam, mat_face, mat_body):
     hh.parent = parent
     hh.location = Vector((0, 0, 0))
 
-    # Machined side flange plates for authentic industrial depth
-    for side, yoff in [("L", -0.046), ("R", +0.046)]:
-        add_box(f"HH_BoltPlate_{side}", parent, Vector((-0.39, yoff, 0.062)), (0.045, 0.012, 0.135), mat_body, bevel_w=0.003)
+    # Machined welded gusset plates joining horsehead seamlessly into the hollow X-cross truss beam
+    for side, yoff in [("L", -0.045), ("R", +0.045)]:
+        add_box(f"HH_WeldCollar_{side}", parent, Vector((-0.382, yoff, 0.062)), (0.048, 0.014, 0.132), mat_body, bevel_w=0.003)
+
+    # HOLLOW X-CROSS STEEL BRIDGE-TRUSS WALKING BEAM (replaces plastic-wrapped Meshy beam!)
+    # Runs from horsehead weld (-0.375) across Samson pivot (0.0) to equalizer tail (+0.525)
+    # Local Z spans z_bot = 0.010 to z_top = 0.114 (open hollow interior between y = -0.044 and +0.044!)
+    beam_len = 0.905
+    beam_cx = 0.075
+    z_top = 0.114
+    z_bot = 0.010
+    z_mid = 0.5 * (z_top + z_bot)
+    bay_h = z_top - z_bot
+
+    # Heavy upper & lower structural flange rails (left & right chords so interior is truly HOLLOW!)
+    for side, yoff in [("L", -0.040), ("R", +0.040)]:
+        add_box(f"ChordTop_{side}", parent, Vector((beam_cx, yoff, z_top)), (beam_len, 0.018, 0.016), mat_body, bevel_w=0.0025)
+        add_box(f"ChordBot_{side}", parent, Vector((beam_cx, yoff, z_bot)), (beam_len, 0.018, 0.016), mat_body, bevel_w=0.0025)
+
+    # Top & bottom cross-ties at each bay + vertical posts + diagonal X-CROSS steel bracing bars!
+    bays = [-0.365, -0.220, -0.075, 0.075, 0.225, 0.375, 0.515]
+    for bi, bx in enumerate(bays):
+        # Cross ties top & bottom
+        add_box(f"TieTop_{bi}", parent, Vector((bx, 0.0, z_top)), (0.016, 0.094, 0.015), mat_face, bevel_w=0.002)
+        add_box(f"TieBot_{bi}", parent, Vector((bx, 0.0, z_bot)), (0.016, 0.094, 0.015), mat_face, bevel_w=0.002)
+        # Vertical side posts
+        for side, yoff in [("L", -0.040), ("R", +0.040)]:
+            add_box(f"Post_{bi}_{side}", parent, Vector((bx, yoff, z_mid)), (0.014, 0.015, bay_h), mat_body, bevel_w=0.002)
+
+    # Diagonal X-CROSS truss bars in every single bay on BOTH left & right sides (true hollow steel bridge beam!)
+    for bi in range(len(bays) - 1):
+        x0, x1 = bays[bi], bays[bi + 1]
+        dx = x1 - x0
+        dz = bay_h
+        diag_len = math.hypot(dx, dz)
+        ang = math.atan2(dz, dx)
+        mx = 0.5 * (x0 + x1)
+        for side, yoff in [("L", -0.040), ("R", +0.040)]:
+            for sign, tag in [(+1, "A"), (-1, "B")]:
+                bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0))
+                bar = bpy.context.active_object
+                bar.name = f"XBrace_{bi}_{side}_{tag}"
+                bar.scale = (diag_len, 0.011, 0.012)
+                bpy.ops.object.transform_apply(scale=True)
+                bar.data.materials.append(mat_face if tag == "A" else mat_body)
+                shade_smooth_bevel(bar, bevel_w=0.0018, segs=2)
+                bar.parent = parent
+                bar.location = Vector((mx, yoff, z_mid))
+                bar.rotation_euler = (0.0, sign * ang, 0.0)
+
+    # Tail equalizer hanger bracket connecting beam tail (+0.505, 0, 0.010) cleanly down to EqualizerPin (+0.505, 0, -0.082)
+    for side, yoff in [("L", -0.040), ("R", +0.040)]:
+        add_box(f"TailBracket_{side}", parent, Vector((0.505, yoff, -0.036)), (0.032, 0.018, 0.095), mat_body, bevel_w=0.003)
 
 make_sculpted_horsehead(obj_beam, PIV_BEAM, mat_titanium, mat_gunmetal)
 
