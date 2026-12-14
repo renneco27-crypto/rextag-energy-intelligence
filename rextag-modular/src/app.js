@@ -1483,12 +1483,15 @@ const Fx = Math.PI / 180;
       }
       if (this.active === 's5' || this.active === 's7' || this.active === 's8') {
         const _s8El = document.getElementById('s8');
-        const _s8Enter = _s8El
-          ? zx(
-              (window.innerHeight * 0.96 - _s8El.getBoundingClientRect().top) /
-                (window.innerHeight * 0.65),
-            )
-          : 0;
+        const _footEl = document.querySelector('[data-testid="rextag-loop-footer"]');
+        const _atFooter = _footEl && _footEl.getBoundingClientRect().top < window.innerHeight * 0.92;
+        const _s8Enter =
+          _s8El && !_atFooter && !window.__rxRigDeleted
+            ? zx(
+                (window.innerHeight * 0.96 - _s8El.getBoundingClientRect().top) /
+                  (window.innerHeight * 0.65),
+              )
+            : 0;
         const _eSmooth = Bx(_s8Enter);
         this.canvas.style.opacity = _eSmooth.toFixed(3);
         if (_s8Enter > 0.01) {
@@ -4528,6 +4531,10 @@ const Fx = Math.PI / 180;
     }, [warpPhase > 0]);
     const loopToTitle = (0, e.useCallback)(() => {
       if (warpPhase > 0) return;
+      window.__rxRigDeleted = true;
+      if (window.__world && window.__world.heroTurbine) {
+        window.__world.heroTurbine.visible = false;
+      }
       setWarpPhase(1);
       setTimeout(() => {
         setWarpPhase(2);
@@ -4555,7 +4562,10 @@ const Fx = Math.PI / 180;
         }
         window.dispatchEvent(new CustomEvent('rx-hero-reenter'));
         setWarpPhase(3);
-        setTimeout(() => setWarpPhase(0), 280);
+        setTimeout(() => {
+          setWarpPhase(0);
+          window.__rxRigDeleted = false;
+        }, 280);
       }, 1340);
     }, [warpPhase]);
     (0, e.useEffect)(() => {

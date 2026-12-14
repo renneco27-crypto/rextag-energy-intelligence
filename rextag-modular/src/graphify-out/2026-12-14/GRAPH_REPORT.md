@@ -1,7 +1,7 @@
 # Graph Report - src  (2026-12-14)
 
 ## Corpus Check
-- 4 files · ~19,752 words
+- 4 files · ~19,818 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e32dbc19`
+- Built from commit: `0caa7e73`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -60,9 +60,9 @@
 5. `Sb` - 7 edges
 6. `UI: number` - 7 edges
 7. `wS()` - 6 edges
-8. `3D Model GLB: oil-well-opt.glb` - 6 edges
-9. `UI: function` - 6 edges
-10. `UI: string` - 6 edges
+8. `UI: end end` - 6 edges
+9. `UI: start start` - 6 edges
+10. `3D Model GLB: oil-well-opt.glb` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `NS (Function | function, object)` --displays_ui--> `UI: function`  [EXTRACTED]
