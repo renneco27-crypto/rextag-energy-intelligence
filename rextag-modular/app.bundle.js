@@ -1501,13 +1501,16 @@ const Fx = Math.PI / 180;
             .copy(this.layerCenter)
             .addScaledVector(this.UP, _enterDrop);
           this.heroTurbine.scale.setScalar(1.35);
-          // Match rig_disassembly.html orientation (basis +Z is +TAN = away from camera, so +PI aligns it)
-          this.heroTurbine.userData.lean.rotation.y = Math.PI - 0.42;
+          // Exact same orientation as rig_disassembly.html (I = -TAN already faces camera)
+          this.heroTurbine.userData.lean.rotation.y = -0.42;
           this.tgtPos.copy(this.K.s8[0].pos).multiplyScalar(this.zoomK);
           this.tgtLook.copy(this.K.s8[0].look);
           this.tgtFov = this.K.s8[0].fov;
+        } else {
+          this.heroTurbine.visible = false;
         }
       } else {
+        this.heroTurbine.visible = false;
         this.canvas.style.opacity = '1';
       }
       if (this.heroTurbine.visible && this.active !== 's8') {
@@ -4442,6 +4445,7 @@ const Fx = Math.PI / 180;
     const [warpPhase, setWarpPhase] = (0, e.useState)(0);
     const portalRef = (0, e.useRef)(null);
     const phaseRef = (0, e.useRef)(0);
+    const portalSpinRef = (0, e.useRef)(0);
     (0, e.useEffect)(() => {
       phaseRef.current = warpPhase;
     }, [warpPhase]);
@@ -4459,7 +4463,7 @@ const Fx = Math.PI / 180;
       ren.setClearColor(0, 0);
       const sc = new Of();
       const cam = new Lv(40, window.innerWidth / window.innerHeight, 0.1, 100);
-      const zk = window.innerWidth < 768 ? 1.15 : 1;
+      const zk = (window.__world && window.__world.zoomK) || 1;
       cam.position.set(0, 2.35 * zk, 6.7 * zk);
       sc.add(new Uv(14674175, 0.75));
       const dl = new Iv(16773596, 1.35);
@@ -4512,6 +4516,7 @@ const Fx = Math.PI / 180;
         const targetY = ph === 1 ? 3.15 : 2.4;
         lookY += (targetY - lookY) * 0.085;
         earthM.rotation.y += 0.0012;
+        portalSpinRef.current = earthM.rotation.y;
         cam.lookAt(0, lookY, 0);
         ren.render(sc, cam);
       };
@@ -4534,6 +4539,21 @@ const Fx = Math.PI / 180;
           window.__lenis.scrollTo(0, { immediate: true });
         } else {
           window.scrollTo(0, 0);
+        }
+        if (window.__world) {
+          const w = window.__world;
+          const zk = w.zoomK || 1;
+          w.camPos.set(0, 2.35 * zk, 6.7 * zk);
+          w.tgtPos.set(0, 2.35 * zk, 6.7 * zk);
+          w.camLook.set(0, 2.4, 0);
+          w.tgtLook.set(0, 2.4, 0);
+          w.camUp.set(0, 1, 0);
+          w.fov = 40;
+          w.tgtFov = 40;
+          w.introT = 1;
+          w.heroTurbine.visible = false;
+          w.spin = portalSpinRef.current;
+          if (w.earthGroup) w.earthGroup.rotation.y = w.spin;
         }
         window.dispatchEvent(new CustomEvent('rx-hero-reenter'));
         setWarpPhase(3);
