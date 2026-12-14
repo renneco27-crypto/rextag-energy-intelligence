@@ -1079,9 +1079,9 @@ const Fx = Math.PI / 180;
             fov: 38,
           },
           {
-            pos: n(2.3, 1.7, 6.6),
-            look: n(0, 0.35, 0),
-            fov: 44,
+            pos: this.layerCenter.clone().addScaledVector(t, -2.45).addScaledVector(e, 0.28),
+            look: this.layerCenter.clone().addScaledVector(e, 0.55),
+            fov: 38,
           },
         ],
       };
@@ -1165,11 +1165,10 @@ const Fx = Math.PI / 180;
         e.position.y = e.userData.baseY * (r === 's7' ? 1 : 0.15 + d * 0.85);
         e.material.opacity = r === 's7' ? 0 : 0.96;
       });
-      this.heroTurbine.visible = !this.reenterOrbital && (r === 's7' || r === 's8');
-      const _drop = r === 's8' ? (1 - Bx(Vx(i, 0, 0.25))) * 1.35 : 0;
-      this.heroTurbine.position.copy(this.layerCenter).addScaledVector(this.UP, _drop);
-      const p = r === 's8' ? 1 - Vx(i, 0.65, 1) * 0.35 : 1;
-      this.heroTurbine.scale.setScalar(p * 1.35);
+      this.heroTurbine.visible =
+        !this.reenterOrbital && (r === 's7' || r === 's8' || (r === 's5' && i > 0.82));
+      this.heroTurbine.position.copy(this.layerCenter);
+      this.heroTurbine.scale.setScalar(1.35);
       this.lines.forEach((e) => {
         const { w0: t, w1: n, segs: a } = e.userData;
         const s = zx(((r === 's2' ? i : r === 's1' ? 0 : 1) - t) / (n - t));

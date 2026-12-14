@@ -310,16 +310,13 @@
     }
   }
 
-  var targetDropY = 0;
-  var curDropY = 0;
   window.addEventListener('message', function (ev) {
     if (ev.data && ev.data.type === 'RX_RIG_GLB' && ev.data.buf) {
       loadGlbBuffer(ev.data.buf, ev.data.env);
     }
     if (ev.data && ev.data.type === 'RX_RIG_SCROLL') {
-      // Scroll past 44% -> Tony Stark combine + impact recoil; past 68% -> rig descends down into #s8
+      // Scroll past 44% -> Tony Stark combine + impact recoil; stays centered with crisp callouts
       setExplodeState(ev.data.p >= 0.44 ? 0.0 : 1.0);
-      targetDropY = ev.data.p >= 0.68 ? -((ev.data.p - 0.68) / 0.32) * 2.1 : 0;
     }
   });
   try { window.parent.postMessage({ type: 'RX_RIG_READY' }, '*'); } catch (_) {}
@@ -372,8 +369,7 @@
     recoilRotVel.addScaledVector(recoilRot, -rStiff * dt).addScaledVector(recoilRotVel, -rDamp * dt);
     recoilRot.addScaledVector(recoilRotVel, dt);
 
-    curDropY += (targetDropY - curDropY) * Math.min(1, dt * 8);
-    rigRoot.position.set(recoilPos.x, recoilPos.y + curDropY, recoilPos.z);
+    rigRoot.position.copy(recoilPos);
     rigRoot.rotation.set(rotX + recoilRot.x, rotY + recoilRot.y, recoilRot.z);
     rigRoot.updateMatrixWorld(true);
 
