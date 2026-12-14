@@ -1116,11 +1116,11 @@ const Fx = Math.PI / 180;
           this._reenterInit = true;
           this.camPos.copy(a.s1[0].pos).multiplyScalar(this.zoomK);
           this.camUp.set(0, 1, 0);
-          this.camLook.set(0, 4.95, 0);
+          this.camLook.set(0, 3.65, 0);
         }
         this.tgtPos.copy(a.s1[0].pos).multiplyScalar(this.zoomK);
         if (this.reenterPhase === 1) {
-          this.tgtLook.set(0, 3.25, 0);
+          this.tgtLook.set(0, 2.85, 0);
         } else {
           this.tgtLook.copy(a.s1[0].look);
         }
@@ -1486,26 +1486,36 @@ const Fx = Math.PI / 180;
           this._reenterInit = true;
           this.camPos.copy(this.K.s1[0].pos).multiplyScalar(this.zoomK);
           this.camUp.set(0, 1, 0);
-          this.camLook.set(0, 4.95, 0);
+          this.camLook.set(0, 3.65, 0);
         }
         this.tgtPos.copy(this.K.s1[0].pos).multiplyScalar(this.zoomK);
-        this.tgtLook.set(0, this.reenterPhase === 1 ? 3.25 : this.K.s1[0].look.y, 0);
+        this.tgtLook.set(0, this.reenterPhase === 1 ? 2.85 : this.K.s1[0].look.y, 0);
         this.tgtFov = this.K.s1[0].fov;
         this.heroTurbine.visible = false;
+        this.earthGroup.visible = true;
         this.starMesh.visible = true;
         this.starMat.opacity = this.reenterPhase === 1 ? 0 : 1;
+        this.lightsU = 1.55;
         this.canvas.style.opacity = '1';
       } else if (this.active === 's5' || this.active === 's7' || this.active === 's8') {
         const _s8El = document.getElementById('s8');
         const _s8Enter = _s8El
-          ? zx((window.innerHeight * 0.92 - _s8El.getBoundingClientRect().top) / (window.innerHeight * 0.52))
+          ? zx(
+              (window.innerHeight * 0.96 - _s8El.getBoundingClientRect().top) /
+                (window.innerHeight * 0.65),
+            )
           : 0;
         const _eSmooth = Bx(_s8Enter);
         this.canvas.style.opacity = _eSmooth.toFixed(3);
         if (_s8Enter > 0.01) {
           this.heroTurbine.visible = true;
-          this.heroTurbine.position.copy(this.layerCenter);
-          this.heroTurbine.scale.setScalar(1.35 * (0.86 + 0.14 * _eSmooth));
+          // Lower half enters from top edge first, matching the rig falling out of #rigDisassembly
+          const _enterDrop = (1 - _eSmooth) * 1.45;
+          this.heroTurbine.position
+            .copy(this.layerCenter)
+            .addScaledVector(this.UP, _enterDrop);
+          this.heroTurbine.scale.setScalar(1.35);
+          this.heroTurbine.userData.lean.rotation.y = -0.42;
           this.tgtPos.copy(this.K.s8[0].pos).multiplyScalar(this.zoomK);
           this.tgtLook.copy(this.K.s8[0].look);
           this.tgtFov = this.K.s8[0].fov;
@@ -1513,7 +1523,7 @@ const Fx = Math.PI / 180;
       } else {
         this.canvas.style.opacity = '1';
       }
-      if (this.heroTurbine.visible) {
+      if (this.heroTurbine.visible && !this.reenterOrbital && this.active !== 's8') {
         this.heroTurbine.userData.lean.rotation.y += e * 0.35;
       }
       const o = this.reduced ? 1 : 1 - Math.exp(-e * 5.2);
@@ -4457,7 +4467,7 @@ const Fx = Math.PI / 180;
         if (window.__world) {
           window.__world.reenterPhase = 2;
         }
-      }, 540);
+      }, 680);
       setTimeout(() => {
         if (window.__world) {
           window.__world.reenterOrbital = false;
@@ -4471,7 +4481,7 @@ const Fx = Math.PI / 180;
         }
         window.dispatchEvent(new CustomEvent('rx-hero-reenter'));
         setTimeout(() => setWarpPhase(0), 180);
-      }, 1160);
+      }, 1340);
     }, [warpPhase]);
     (0, e.useEffect)(() => {
       let acc = 0;
@@ -4914,7 +4924,7 @@ const Fx = Math.PI / 180;
           'data-testid': 'hero-threejs-globe-canvas',
           className: 'fixed inset-0 pointer-events-none',
           style: {
-            zIndex: rp > 0 ? 40 : 10,
+            zIndex: rp > 0 ? 9990 : 10,
           },
         }),
         (0, B.jsx)(Kx, {

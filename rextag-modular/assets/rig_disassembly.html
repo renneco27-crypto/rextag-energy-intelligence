@@ -310,13 +310,18 @@
     }
   }
 
+  var targetDropY = 0;
+  var curDropY = 0;
+  var isFalling = false;
   window.addEventListener('message', function (ev) {
     if (ev.data && ev.data.type === 'RX_RIG_GLB' && ev.data.buf) {
       loadGlbBuffer(ev.data.buf, ev.data.env);
     }
     if (ev.data && ev.data.type === 'RX_RIG_SCROLL') {
-      // Scroll past 44% -> Tony Stark combine + impact recoil; stays centered with crisp callouts
+      // Scroll past 44% -> Tony Stark combine + impact recoil; past 68% -> rig falls down into #s8
       setExplodeState(ev.data.p >= 0.44 ? 0.0 : 1.0);
+      isFalling = ev.data.p >= 0.68;
+      targetDropY = isFalling ? -((ev.data.p - 0.68) / 0.32) * 2.25 : 0;
     }
   });
   try { window.parent.postMessage({ type: 'RX_RIG_READY' }, '*'); } catch (_) {}
@@ -360,7 +365,13 @@
   function tick(t) {
     var dt = Math.min(0.04, (t - last) / 1000 || 0.016);
     last = t;
-    if (!drag) rotY += dt * 0.16;
+    if (!drag) {
+      if (isFalling || targetExplode < 0.5) {
+        rotY += (-0.42 - rotY) * Math.min(1, dt * 4.5);
+      } else {
+        rotY += dt * 0.16;
+      }
+    }
 
     // M3 Expressive Spatial Spring for whole-rig kinetic impact recoil
     var rStiff = 320, rDamp = 15.5;
@@ -369,7 +380,10 @@
     recoilRotVel.addScaledVector(recoilRot, -rStiff * dt).addScaledVector(recoilRotVel, -rDamp * dt);
     recoilRot.addScaledVector(recoilRotVel, dt);
 
-    rigRoot.position.copy(recoilPos);
+    curDropY += (targetDropY - curDropY) * Math.min(1, dt * 9.0);
+    rigRoot.position.set(recoilPos.x, recoilPos.y + curDropY, recoilPos.z);
+    svg.style.opacity = isFalling ? '0' : '1';
+    svg.style.transition = 'opacity 0.22s ease';
     rigRoot.rotation.set(rotX + recoilRot.x, rotY + recoilRot.y, recoilRot.z);
     rigRoot.updateMatrixWorld(true);
 
