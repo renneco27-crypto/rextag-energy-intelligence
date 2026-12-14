@@ -17,7 +17,7 @@
       "app": "src/app.js",
       "suffix": "vendor/vendor-suffix.js",
       "split_reason": "after_threejs_webglrenderer",
-      "format": "webcrack unminified + Prettier (5,311 lines)"
+      "format": "webcrack + Prettier (5,666 lines, 66 JSDoc symbols)"
     }
   ],
   "inline_replacements": [

@@ -1,8 +1,26 @@
 {
   "app.js": {
-    "mtime": 1797258953.0659564,
-    "seen": 1797258987.6450515,
-    "ast_hash": "cbd241ff75dd2d54d5e715d6ba2cc105",
+    "mtime": 1797259717.5401437,
+    "seen": 1797259726.8527212,
+    "ast_hash": "2fd5e45ef8c2dcbcd458dbe546faa53e",
+    "semantic_hash": ""
+  },
+  "ASSETS_MANIFEST.md": {
+    "mtime": 1797259528.0289545,
+    "seen": 1797259536.0122187,
+    "ast_hash": "462c929fc5a9510a3df11f453625470c",
+    "semantic_hash": ""
+  },
+  "SYMBOL_GRAPH.md": {
+    "mtime": 1797259503.2987955,
+    "seen": 1797259536.0122187,
+    "ast_hash": "b8395adbb5c61671a2a79c205a37dc51",
+    "semantic_hash": ""
+  },
+  "oil-well-opt.GLB_INSPECT.md": {
+    "mtime": 1797259528.0263011,
+    "seen": 1797259536.0122187,
+    "ast_hash": "fbcdd583ee3692c4ff789121fed48461",
     "semantic_hash": ""
   }
 }

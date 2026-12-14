@@ -14,7 +14,7 @@
       "file_type": "code",
       "norm_label": "yx",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L149"
+      "source_location": "L185"
     },
     {
       "id": "app_eb",
@@ -27,7 +27,7 @@
       "file_type": "code",
       "norm_label": "eb",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3519"
+      "source_location": "L3778"
     },
     {
       "id": "app_sb",
@@ -40,7 +40,7 @@
       "file_type": "code",
       "norm_label": "sb",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4933"
+      "source_location": "L5282"
     },
     {
       "id": "app",
@@ -64,7 +64,7 @@
       "file_type": "code",
       "norm_label": "cs",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2324"
+      "source_location": "L2401"
     },
     {
       "id": "app_gs",
@@ -76,7 +76,7 @@
       "file_type": "code",
       "norm_label": "gs",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2409"
+      "source_location": "L2501"
     },
     {
       "id": "app_hs",
@@ -88,7 +88,7 @@
       "file_type": "code",
       "norm_label": "hs",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2348"
+      "source_location": "L2429"
     },
     {
       "id": "app_jx",
@@ -100,7 +100,7 @@
       "file_type": "code",
       "norm_label": "jx",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L109"
+      "source_location": "L137"
     },
     {
       "id": "app_ps",
@@ -112,7 +112,7 @@
       "file_type": "code",
       "norm_label": "ps",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2377"
+      "source_location": "L2463"
     },
     {
       "id": "app_s",
@@ -124,7 +124,7 @@
       "file_type": "code",
       "norm_label": "_s",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2529"
+      "source_location": "L2632"
     },
     {
       "id": "app_tb",
@@ -136,7 +136,7 @@
       "file_type": "code",
       "norm_label": "tb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3563"
+      "source_location": "L3825"
     },
     {
       "id": "app_ts",
@@ -148,7 +148,7 @@
       "file_type": "code",
       "norm_label": "ts",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2232"
+      "source_location": "L2291"
     },
     {
       "id": "app_x",
@@ -160,7 +160,7 @@
       "file_type": "code",
       "norm_label": "$x()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1554"
+      "source_location": "L1595"
     },
     {
       "id": "app_xs",
@@ -172,7 +172,7 @@
       "file_type": "code",
       "norm_label": "xs",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2530"
+      "source_location": "L2633"
     },
     {
       "id": "app_bx",
@@ -184,7 +184,7 @@
       "file_type": "code",
       "norm_label": "bx()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3"
+      "source_location": "L11"
     },
     {
       "id": "app_vx",
@@ -196,7 +196,7 @@
       "file_type": "code",
       "norm_label": "vx()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4"
+      "source_location": "L17"
     },
     {
       "id": "app_yx_bindevents",
@@ -208,7 +208,7 @@
       "file_type": "code",
       "norm_label": ".bindevents()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L919"
+      "source_location": "L955"
     },
     {
       "id": "app_yx_computetargets",
@@ -220,7 +220,7 @@
       "file_type": "code",
       "norm_label": ".computetargets()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L977"
+      "source_location": "L1013"
     },
     {
       "id": "app_yx_constructor",
@@ -232,7 +232,7 @@
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L150"
+      "source_location": "L186"
     },
     {
       "id": "app_yx_loop",
@@ -244,7 +244,7 @@
       "file_type": "code",
       "norm_label": ".loop()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1175"
+      "source_location": "L1211"
     },
     {
       "id": "app_yx_projectto",
@@ -256,7 +256,7 @@
       "file_type": "code",
       "norm_label": ".projectto()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1164"
+      "source_location": "L1200"
     },
     {
       "id": "app_yx_resize",
@@ -268,7 +268,7 @@
       "file_type": "code",
       "norm_label": ".resize()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L963"
+      "source_location": "L999"
     },
     {
       "id": "app_yx_segt",
@@ -280,7 +280,7 @@
       "file_type": "code",
       "norm_label": ".segt()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1156"
+      "source_location": "L1192"
     },
     {
       "id": "app_yx_setglobal",
@@ -292,19 +292,7 @@
       "file_type": "code",
       "norm_label": ".setglobal()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1087"
-    },
-    {
-      "id": "app_yx_setranges",
-      "label": ".setRanges()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Yx",
-      "file_type": "code",
-      "norm_label": ".setranges()",
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L909"
+      "source_location": "L1123"
     },
     {
       "id": "app_yx_turbinehoveridx",
@@ -316,7 +304,7 @@
       "file_type": "code",
       "norm_label": ".turbinehoveridx()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1534"
+      "source_location": "L1570"
     },
     {
       "id": "app_zx",
@@ -328,7 +316,7 @@
       "file_type": "code",
       "norm_label": "zx()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2"
+      "source_location": "L6"
     },
     {
       "id": "app_eb_build",
@@ -340,7 +328,7 @@
       "file_type": "code",
       "norm_label": ".build()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3552"
+      "source_location": "L3811"
     },
     {
       "id": "app_eb_constructor",
@@ -352,7 +340,7 @@
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3520"
+      "source_location": "L3779"
     },
     {
       "id": "app_eb_getbasetargetfromprops",
@@ -364,7 +352,7 @@
       "file_type": "code",
       "norm_label": ".getbasetargetfromprops()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3536"
+      "source_location": "L3795"
     },
     {
       "id": "app_eb_measureinstanceviewportbox",
@@ -376,7 +364,7 @@
       "file_type": "code",
       "norm_label": ".measureinstanceviewportbox()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3540"
+      "source_location": "L3799"
     },
     {
       "id": "app_eb_readvaluefrominstance",
@@ -388,7 +376,7 @@
       "file_type": "code",
       "norm_label": ".readvaluefrominstance()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3524"
+      "source_location": "L3783"
     },
     {
       "id": "app_eb_removevaluefromrenderstate",
@@ -400,7 +388,7 @@
       "file_type": "code",
       "norm_label": ".removevaluefromrenderstate()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3537"
+      "source_location": "L3796"
     },
     {
       "id": "app_eb_renderinstance",
@@ -412,7 +400,7 @@
       "file_type": "code",
       "norm_label": ".renderinstance()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3555"
+      "source_location": "L3814"
     },
     {
       "id": "app_eb_sortinstancenodeposition",
@@ -424,7 +412,7 @@
       "file_type": "code",
       "norm_label": ".sortinstancenodeposition()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3559"
+      "source_location": "L3818"
     },
     {
       "id": "app_gx",
@@ -436,7 +424,7 @@
       "file_type": "code",
       "norm_label": "gx()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L10"
+      "source_location": "L31"
     },
     {
       "id": "app_hx",
@@ -448,7 +436,7 @@
       "file_type": "code",
       "norm_label": "hx()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L5"
+      "source_location": "L22"
     },
     {
       "id": "app_nb",
@@ -460,7 +448,7 @@
       "file_type": "code",
       "norm_label": "nb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3582"
+      "source_location": "L3848"
     },
     {
       "id": "app_wx",
@@ -472,7 +460,7 @@
       "file_type": "code",
       "norm_label": "wx()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L24"
+      "source_location": "L52"
     },
     {
       "id": "app_yx_buildworld",
@@ -484,7 +472,7 @@
       "file_type": "code",
       "norm_label": ".buildworld()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L220"
+      "source_location": "L256"
     },
     {
       "id": "app_b",
@@ -496,7 +484,7 @@
       "file_type": "code",
       "norm_label": "_b()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4666"
+      "source_location": "L4992"
     },
     {
       "id": "app_bb",
@@ -508,7 +496,7 @@
       "file_type": "code",
       "norm_label": "bb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4959"
+      "source_location": "L5314"
     },
     {
       "id": "app_kx",
@@ -520,7 +508,7 @@
       "file_type": "code",
       "norm_label": "kx()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1592"
+      "source_location": "L1641"
     },
     {
       "id": "app_os",
@@ -532,7 +520,7 @@
       "file_type": "code",
       "norm_label": "os()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3055"
+      "source_location": "L3236"
     },
     {
       "id": "app_rxsitehost",
@@ -544,7 +532,7 @@
       "file_type": "code",
       "norm_label": "rxsitehost()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4716"
+      "source_location": "L5050"
     },
     {
       "id": "app_vb",
@@ -556,7 +544,7 @@
       "file_type": "code",
       "norm_label": "vb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4359"
+      "source_location": "L4678"
     },
     {
       "id": "app_xb",
@@ -568,7 +556,7 @@
       "file_type": "code",
       "norm_label": "xb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4765"
+      "source_location": "L5108"
     },
     {
       "id": "app_yx_bindanchor",
@@ -580,7 +568,7 @@
       "file_type": "code",
       "norm_label": ".bindanchor()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L912"
+      "source_location": "L948"
     },
     {
       "id": "app_yx_bindwhiteoverlay",
@@ -592,7 +580,7 @@
       "file_type": "code",
       "norm_label": ".bindwhiteoverlay()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L960"
+      "source_location": "L996"
     },
     {
       "id": "app_yx_dispose",
@@ -604,7 +592,19 @@
       "file_type": "code",
       "norm_label": ".dispose()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1542"
+      "source_location": "L1578"
+    },
+    {
+      "id": "app_yx_setranges",
+      "label": ".setRanges()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "xb",
+      "file_type": "code",
+      "norm_label": ".setranges()",
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L945"
     },
     {
       "id": "app_ab",
@@ -616,7 +616,7 @@
       "file_type": "code",
       "norm_label": "ab()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3791"
+      "source_location": "L4074"
     },
     {
       "id": "app_cb",
@@ -628,7 +628,7 @@
       "file_type": "code",
       "norm_label": "cb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3863"
+      "source_location": "L4160"
     },
     {
       "id": "app_hb",
@@ -640,7 +640,7 @@
       "file_type": "code",
       "norm_label": "hb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3895"
+      "source_location": "L4200"
     },
     {
       "id": "app_ib",
@@ -652,7 +652,7 @@
       "file_type": "code",
       "norm_label": "ib()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3596"
+      "source_location": "L3868"
     },
     {
       "id": "app_lb",
@@ -664,7 +664,7 @@
       "file_type": "code",
       "norm_label": "lb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3807"
+      "source_location": "L4096"
     },
     {
       "id": "app_qs",
@@ -676,7 +676,7 @@
       "file_type": "code",
       "norm_label": "qs()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3475"
+      "source_location": "L3705"
     },
     {
       "id": "app_rb",
@@ -688,7 +688,7 @@
       "file_type": "code",
       "norm_label": "rb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3635"
+      "source_location": "L3913"
     },
     {
       "id": "app_fb",
@@ -700,7 +700,7 @@
       "file_type": "code",
       "norm_label": "fb()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4113"
+      "source_location": "L4425"
     },
     {
       "id": "app_is",
@@ -712,7 +712,7 @@
       "file_type": "code",
       "norm_label": "is()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2234"
+      "source_location": "L2297"
     },
     {
       "id": "app_ks",
@@ -724,7 +724,7 @@
       "file_type": "code",
       "norm_label": "ks()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3170"
+      "source_location": "L3358"
     },
     {
       "id": "app_ns",
@@ -736,7 +736,7 @@
       "file_type": "code",
       "norm_label": "ns()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2772"
+      "source_location": "L2926"
     },
     {
       "id": "app_rs",
@@ -748,7 +748,7 @@
       "file_type": "code",
       "norm_label": "rs()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2265"
+      "source_location": "L2331"
     },
     {
       "id": "app_zs",
@@ -760,7 +760,7 @@
       "file_type": "code",
       "norm_label": "zs()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3291"
+      "source_location": "L3485"
     },
     {
       "id": "app_as",
@@ -772,7 +772,7 @@
       "file_type": "code",
       "norm_label": "as()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2268"
+      "source_location": "L2339"
     },
     {
       "id": "app_bs",
@@ -784,7 +784,7 @@
       "file_type": "code",
       "norm_label": "bs()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2532"
+      "source_location": "L2639"
     },
     {
       "id": "app_es",
@@ -796,7 +796,7 @@
       "file_type": "code",
       "norm_label": "es()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2219"
+      "source_location": "L2278"
     },
     {
       "id": "app_ls",
@@ -808,7 +808,7 @@
       "file_type": "code",
       "norm_label": "ls()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2300"
+      "source_location": "L2377"
     },
     {
       "id": "app_ws",
@@ -820,7 +820,7 @@
       "file_type": "code",
       "norm_label": "ws()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2533"
+      "source_location": "L2647"
     },
     {
       "id": "app_ds",
@@ -832,7 +832,7 @@
       "file_type": "code",
       "norm_label": "ds()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2353"
+      "source_location": "L2439"
     },
     {
       "id": "app_fs",
@@ -844,7 +844,7 @@
       "file_type": "code",
       "norm_label": "fs()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2378"
+      "source_location": "L2470"
     },
     {
       "id": "app_us",
@@ -856,7 +856,7 @@
       "file_type": "code",
       "norm_label": "us()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2334"
+      "source_location": "L2415"
     },
     {
       "id": "app_vs",
@@ -868,7 +868,7 @@
       "file_type": "code",
       "norm_label": "vs()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2413"
+      "source_location": "L2511"
     },
     {
       "id": "app_ys",
@@ -880,7 +880,7 @@
       "file_type": "code",
       "norm_label": "ys()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2497"
+      "source_location": "L2600"
     },
     {
       "id": "app_sb_constructor",
@@ -892,7 +892,7 @@
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4934"
+      "source_location": "L5283"
     },
     {
       "id": "app_sb_getderivedstatefromerror",
@@ -904,7 +904,7 @@
       "file_type": "code",
       "norm_label": ".getderivedstatefromerror()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4940"
+      "source_location": "L5289"
     },
     {
       "id": "app_sb_render",
@@ -916,7 +916,7 @@
       "file_type": "code",
       "norm_label": ".render()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4945"
+      "source_location": "L5294"
     },
     {
       "id": "app_db",
@@ -927,7 +927,7 @@
       "file_type": "code",
       "norm_label": "db",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4080"
+      "source_location": "L4385"
     },
     {
       "id": "app_gb",
@@ -938,7 +938,7 @@
       "file_type": "code",
       "norm_label": "gb",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4349"
+      "source_location": "L4661"
     },
     {
       "id": "app_mb",
@@ -949,7 +949,7 @@
       "file_type": "code",
       "norm_label": "mb",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4339"
+      "source_location": "L4651"
     },
     {
       "id": "app_ms",
@@ -960,7 +960,7 @@
       "file_type": "code",
       "norm_label": "ms",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2391"
+      "source_location": "L2483"
     },
     {
       "id": "app_ob",
@@ -971,7 +971,7 @@
       "file_type": "code",
       "norm_label": "ob",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3803"
+      "source_location": "L4086"
     },
     {
       "id": "app_pb",
@@ -982,7 +982,7 @@
       "file_type": "code",
       "norm_label": "pb",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4106"
+      "source_location": "L4411"
     },
     {
       "id": "app_qx",
@@ -993,7 +993,7 @@
       "file_type": "code",
       "norm_label": "qx",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L143"
+      "source_location": "L171"
     },
     {
       "id": "app_ss",
@@ -1004,7 +1004,7 @@
       "file_type": "code",
       "norm_label": "ss",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2298"
+      "source_location": "L2369"
     },
     {
       "id": "app_ub",
@@ -1015,7 +1015,7 @@
       "file_type": "code",
       "norm_label": "ub",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3894"
+      "source_location": "L4191"
     },
     {
       "id": "app_wb",
@@ -1026,7 +1026,7 @@
       "file_type": "code",
       "norm_label": "wb",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4992"
+      "source_location": "L5347"
     },
     {
       "id": "app_xx",
@@ -1037,7 +1037,7 @@
       "file_type": "code",
       "norm_label": "xx",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L125"
+      "source_location": "L153"
     },
     {
       "id": "app_yb",
@@ -1048,7 +1048,7 @@
       "file_type": "code",
       "norm_label": "yb",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4665"
+      "source_location": "L4984"
     },
     {
       "id": "app_yx_ondown",
@@ -1059,7 +1059,7 @@
       "file_type": "code",
       "norm_label": ".ondown()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L928"
+      "source_location": "L964"
     },
     {
       "id": "app_yx_ondrag",
@@ -1070,7 +1070,7 @@
       "file_type": "code",
       "norm_label": ".ondrag()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L940"
+      "source_location": "L976"
     },
     {
       "id": "app_yx_onmove",
@@ -1081,7 +1081,7 @@
       "file_type": "code",
       "norm_label": ".onmove()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L920"
+      "source_location": "L956"
     },
     {
       "id": "app_yx_onup",
@@ -1092,7 +1092,79 @@
       "file_type": "code",
       "norm_label": ".onup()",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L937"
+      "source_location": "L973"
+    },
+    {
+      "id": "oil_well_opt_glb_inspect",
+      "label": "oil-well-opt.GLB_INSPECT.md",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "oil-well-opt.GLB_INSPECT.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "oil-well-opt.glb_inspect.md",
+      "source_file": "rextag-modular/src/oil-well-opt.GLB_INSPECT.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "oil_well_opt_glb_inspect_3d_model_inspect_assets_models_oil_well_opt_glb_2_53_mb",
+      "label": "3D Model Inspect: `/assets/models/oil-well-opt.glb` (2.53 MB)",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "oil-well-opt.GLB_INSPECT.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3d model inspect: `/assets/models/oil-well-opt.glb` (2.53 mb)",
+      "source_file": "rextag-modular/src/oil-well-opt.GLB_INSPECT.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "symbol_graph",
+      "label": "SYMBOL_GRAPH.md",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "SYMBOL_GRAPH.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "symbol_graph.md",
+      "source_file": "rextag-modular/src/SYMBOL_GRAPH.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "symbol_graph_behavioral_symbol_graph_src_app_js",
+      "label": "Behavioral Symbol Graph (`src/app.js`)",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "SYMBOL_GRAPH.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "behavioral symbol graph (`src/app.js`)",
+      "source_file": "rextag-modular/src/SYMBOL_GRAPH.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "assets_manifest",
+      "label": "ASSETS_MANIFEST.md",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "ASSETS_MANIFEST.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "assets_manifest.md",
+      "source_file": "rextag-modular/src/ASSETS_MANIFEST.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "assets_manifest_embedded_base64_assets_manifest_data_payload_js",
+      "label": "Embedded Base64 Assets Manifest (`data-payload.js`)",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "ASSETS_MANIFEST.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "embedded base64 assets manifest (`data-payload.js`)",
+      "source_file": "rextag-modular/src/ASSETS_MANIFEST.md",
+      "source_location": "L1"
     }
   ],
   "links": [
@@ -1105,7 +1177,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3795",
+      "source_location": "L4078",
       "weight": 1.0
     },
     {
@@ -1117,7 +1189,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3795",
+      "source_location": "L4078",
       "weight": 1.0
     },
     {
@@ -1129,7 +1201,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2684",
+      "source_location": "L2813",
       "weight": 1.0
     },
     {
@@ -1141,7 +1213,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2688",
+      "source_location": "L2817",
       "weight": 1.0
     },
     {
@@ -1153,7 +1225,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3872",
+      "source_location": "L4169",
       "weight": 1.0
     },
     {
@@ -1165,7 +1237,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2649",
+      "source_location": "L2768",
       "weight": 1.0
     },
     {
@@ -1177,7 +1249,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4119",
+      "source_location": "L4431",
       "weight": 1.0
     },
     {
@@ -1189,7 +1261,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2387",
+      "source_location": "L2479",
       "weight": 1.0
     },
     {
@@ -1201,7 +1273,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3901",
+      "source_location": "L4206",
       "weight": 1.0
     },
     {
@@ -1213,7 +1285,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3902",
+      "source_location": "L4207",
       "weight": 1.0
     },
     {
@@ -1225,7 +1297,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2829",
+      "source_location": "L2996",
       "weight": 1.0
     },
     {
@@ -1237,7 +1309,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3176",
+      "source_location": "L3364",
       "weight": 1.0
     },
     {
@@ -1249,7 +1321,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3583",
+      "source_location": "L3849",
       "weight": 1.0
     },
     {
@@ -1261,7 +1333,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3787",
+      "source_location": "L4065",
       "weight": 1.0
     },
     {
@@ -1273,7 +1345,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2975",
+      "source_location": "L3149",
       "weight": 1.0
     },
     {
@@ -1285,7 +1357,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2483",
+      "source_location": "L2581",
       "weight": 1.0
     },
     {
@@ -1297,7 +1369,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -1309,7 +1381,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -1321,7 +1393,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2539",
+      "source_location": "L2653",
       "weight": 1.0
     },
     {
@@ -1333,7 +1405,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2590",
+      "source_location": "L2704",
       "weight": 1.0
     },
     {
@@ -1345,7 +1417,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2595",
+      "source_location": "L2709",
       "weight": 1.0
     },
     {
@@ -1357,7 +1429,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4786",
+      "source_location": "L5129",
       "weight": 1.0
     },
     {
@@ -1369,7 +1441,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4795",
+      "source_location": "L5138",
       "weight": 1.0
     },
     {
@@ -1381,7 +1453,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4798",
+      "source_location": "L5141",
       "weight": 1.0
     },
     {
@@ -1393,7 +1465,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4826",
+      "source_location": "L5169",
       "weight": 1.0
     },
     {
@@ -1405,7 +1477,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4839",
+      "source_location": "L5182",
       "weight": 1.0
     },
     {
@@ -1417,7 +1489,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2518",
+      "source_location": "L2621",
       "weight": 1.0
     },
     {
@@ -1429,7 +1501,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2523",
+      "source_location": "L2626",
       "weight": 1.0
     },
     {
@@ -1441,7 +1513,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L379",
+      "source_location": "L415",
       "weight": 1.0
     },
     {
@@ -1453,7 +1525,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L407",
+      "source_location": "L443",
       "weight": 1.0
     },
     {
@@ -1465,7 +1537,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L626",
+      "source_location": "L662",
       "weight": 1.0
     },
     {
@@ -1477,7 +1549,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L679",
+      "source_location": "L715",
       "weight": 1.0
     },
     {
@@ -1489,7 +1561,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L211",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -1501,7 +1573,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L212",
+      "source_location": "L248",
       "weight": 1.0
     },
     {
@@ -1513,7 +1585,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L213",
+      "source_location": "L249",
       "weight": 1.0
     },
     {
@@ -1525,7 +1597,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L216",
+      "source_location": "L252",
       "weight": 1.0
     },
     {
@@ -1537,7 +1609,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1185",
+      "source_location": "L1221",
       "weight": 1.0
     },
     {
@@ -1549,7 +1621,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1187",
+      "source_location": "L1223",
       "weight": 1.0
     },
     {
@@ -1561,7 +1633,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1339",
+      "source_location": "L1375",
       "weight": 1.0
     },
     {
@@ -1573,7 +1645,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1354",
+      "source_location": "L1390",
       "weight": 1.0
     },
     {
@@ -1585,7 +1657,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1498",
+      "source_location": "L1534",
       "weight": 1.0
     },
     {
@@ -1597,7 +1669,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1159",
+      "source_location": "L1195",
       "weight": 1.0
     },
     {
@@ -1609,7 +1681,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1092",
+      "source_location": "L1128",
       "weight": 1.0
     },
     {
@@ -1621,7 +1693,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1111",
+      "source_location": "L1147",
       "weight": 1.0
     },
     {
@@ -1633,7 +1705,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1117",
+      "source_location": "L1153",
       "weight": 1.0
     },
     {
@@ -1645,7 +1717,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1119",
+      "source_location": "L1155",
       "weight": 1.0
     },
     {
@@ -1657,249 +1729,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3297",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_gx",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L10",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_xx",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L125",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_yx",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L149",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_x",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1554",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_kx",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1592",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_qx",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1976",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_jx",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1989",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_zx",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_wx",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L24",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ss",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2531",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ms",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2627",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_es",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2628",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ts",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2668",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_as",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2671",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_rs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2716",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_cs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2722",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ps",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2728",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ls",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2750",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ns",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2772",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ds",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2812",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_is",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2823",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_us",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2969",
+      "source_location": "L3491",
       "weight": 1.0
     },
     {
@@ -1910,282 +1740,40 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
       "source": "app",
-      "target": "app_os",
+      "target": "app_xx",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3055",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
       "source": "app",
-      "target": "app_fs",
+      "target": "app_x",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3284",
+      "source_location": "L1595",
       "weight": 1.0
     },
     {
       "source": "app",
-      "target": "app_bs",
+      "target": "app_kx",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3412",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_vs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3424",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_hs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3427",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_gs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3438",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ws",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3441",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3452",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_xs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3470",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ys",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3488",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_s",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3494",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ks",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3498",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_zs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3505",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_qs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3517",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_eb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3519",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_tb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3563",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_nb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3582",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ib",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3596",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_rb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3635",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ab",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3791",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ob",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3803",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_lb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3807",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_cb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3863",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_ub",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3894",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_hb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3895",
+      "source_location": "L1641",
       "weight": 1.0
     },
     {
@@ -2196,139 +1784,40 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
       "source": "app",
-      "target": "app_db",
+      "target": "app_yx",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4080",
+      "source_location": "L185",
       "weight": 1.0
     },
     {
       "source": "app",
-      "target": "app_pb",
+      "target": "app_qx",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4106",
+      "source_location": "L2025",
       "weight": 1.0
     },
     {
       "source": "app",
-      "target": "app_fb",
+      "target": "app_jx",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4113",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_mb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4339",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_gb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4349",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_vb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4359",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_yb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4665",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_b",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4666",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_rxsitehost",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4716",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_xb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4765",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_sb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4933",
-      "weight": 1.0
-    },
-    {
-      "source": "app",
-      "target": "app_wb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4992",
+      "source_location": "L2044",
       "weight": 1.0
     },
     {
@@ -2339,7 +1828,623 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L5",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ss",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2634",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ms",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2741",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_es",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2747",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ts",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2791",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_as",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2800",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_rs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2849",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_cs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2858",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ps",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2870",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ls",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2898",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ns",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2926",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ds",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2971",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_is",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L2990",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_gx",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_us",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3143",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_os",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3236",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_fs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3472",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_bs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3610",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_vs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3627",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_hs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3636",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_gs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3651",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ws",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3659",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3675",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_xs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3697",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ys",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3722",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_s",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3732",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ks",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3740",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_zs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3751",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_qs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3767",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_eb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3778",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_tb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3825",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_nb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3848",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ib",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3868",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_rb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L3913",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ab",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4074",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ob",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4086",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_lb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4096",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_cb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4160",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_ub",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4191",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_hb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4200",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_db",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4385",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_pb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4411",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_fb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4425",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_mb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4651",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_gb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4661",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_vb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4678",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_yb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4984",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_b",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L4992",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_rxsitehost",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L5050",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_xb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L5108",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_wx",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_sb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L5282",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_wb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L5347",
+      "weight": 1.0
+    },
+    {
+      "source": "app",
+      "target": "app_zx",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "assets_manifest",
+      "target": "assets_manifest_embedded_base64_assets_manifest_data_payload_js",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/ASSETS_MANIFEST.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "oil_well_opt_glb_inspect",
+      "target": "oil_well_opt_glb_inspect_3d_model_inspect_assets_models_oil_well_opt_glb_2_53_mb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/oil-well-opt.GLB_INSPECT.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "symbol_graph",
+      "target": "symbol_graph_behavioral_symbol_graph_src_app_js",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/SYMBOL_GRAPH.md",
+      "source_location": "L1",
       "weight": 1.0
     },
     {
@@ -2350,7 +2455,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3520",
+      "source_location": "L3779",
       "weight": 1.0
     },
     {
@@ -2361,7 +2466,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3524",
+      "source_location": "L3783",
       "weight": 1.0
     },
     {
@@ -2372,7 +2477,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3536",
+      "source_location": "L3795",
       "weight": 1.0
     },
     {
@@ -2383,7 +2488,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3537",
+      "source_location": "L3796",
       "weight": 1.0
     },
     {
@@ -2394,7 +2499,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3540",
+      "source_location": "L3799",
       "weight": 1.0
     },
     {
@@ -2405,7 +2510,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3552",
+      "source_location": "L3811",
       "weight": 1.0
     },
     {
@@ -2416,7 +2521,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3555",
+      "source_location": "L3814",
       "weight": 1.0
     },
     {
@@ -2427,7 +2532,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3559",
+      "source_location": "L3818",
       "weight": 1.0
     },
     {
@@ -2438,7 +2543,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4934",
+      "source_location": "L5283",
       "weight": 1.0
     },
     {
@@ -2449,7 +2554,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4940",
+      "source_location": "L5289",
       "weight": 1.0
     },
     {
@@ -2460,194 +2565,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4945",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_setglobal",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1087",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_segt",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1156",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_projectto",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1164",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_loop",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1175",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_constructor",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L150",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_turbinehoveridx",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1534",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_dispose",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L1542",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_buildworld",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L220",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_setranges",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L909",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_bindanchor",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L912",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_bindevents",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L919",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_onmove",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L920",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_ondown",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L928",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_onup",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L937",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_ondrag",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L940",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_bindwhiteoverlay",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L960",
-      "weight": 1.0
-    },
-    {
-      "source": "app_yx",
-      "target": "app_yx_resize",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "rextag-modular/src/app.js",
-      "source_location": "L963",
+      "source_location": "L5294",
       "weight": 1.0
     },
     {
@@ -2658,7 +2576,194 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L977",
+      "source_location": "L1013",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_setglobal",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L1123",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_segt",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L1192",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_projectto",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L1200",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_loop",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L1211",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_turbinehoveridx",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L1570",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_dispose",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L1578",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_constructor",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L186",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_buildworld",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L256",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_setranges",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L945",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_bindanchor",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L948",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_bindevents",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L955",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_onmove",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L956",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_ondown",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L964",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_onup",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L973",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_ondrag",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L976",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_bindwhiteoverlay",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L996",
+      "weight": 1.0
+    },
+    {
+      "source": "app_yx",
+      "target": "app_yx_resize",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "rextag-modular/src/app.js",
+      "source_location": "L999",
       "weight": 1.0
     },
     {
@@ -2670,7 +2775,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L5309",
+      "source_location": "L5664",
       "weight": 1.0
     },
     {
@@ -2682,7 +2787,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2271",
+      "source_location": "L2342",
       "weight": 1.0
     },
     {
@@ -2694,7 +2799,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4985",
+      "source_location": "L5340",
       "weight": 1.0
     },
     {
@@ -2706,7 +2811,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3965",
+      "source_location": "L4270",
       "weight": 1.0
     },
     {
@@ -2718,7 +2823,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L3745",
+      "source_location": "L4023",
       "weight": 1.0
     },
     {
@@ -2730,7 +2835,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L2266",
+      "source_location": "L2332",
       "weight": 1.0
     },
     {
@@ -2742,7 +2847,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4864",
+      "source_location": "L5207",
       "weight": 1.0
     },
     {
@@ -2754,7 +2859,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4872",
+      "source_location": "L5215",
       "weight": 1.0
     },
     {
@@ -2766,7 +2871,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4891",
+      "source_location": "L5234",
       "weight": 1.0
     },
     {
@@ -2778,7 +2883,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4896",
+      "source_location": "L5239",
       "weight": 1.0
     },
     {
@@ -2790,7 +2895,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4899",
+      "source_location": "L5242",
       "weight": 1.0
     },
     {
@@ -2802,7 +2907,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4904",
+      "source_location": "L5247",
       "weight": 1.0
     },
     {
@@ -2814,10 +2919,10 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "rextag-modular/src/app.js",
-      "source_location": "L4917",
+      "source_location": "L5260",
       "weight": 1.0
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "75bb08e21c1255f2d7b607b8436528fe836fe643"
+  "built_at_commit": "7e19a9f44291fc7a49fbb6f637ea73f96952d364"
 }
