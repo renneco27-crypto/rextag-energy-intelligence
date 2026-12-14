@@ -343,6 +343,18 @@
     }
   });
 
+  // Never trap vertical page scrolling inside this iframe: forward wheel events to parent
+  window.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var mult = e.deltaMode === 1 ? 40 : (e.deltaMode === 2 ? window.innerHeight : 1);
+    var dy = e.deltaY * mult;
+    var dx = e.deltaX * mult;
+    rows.forEach(function (r, idx) { r.vel += (idx % 2 === 0 ? 1 : -1) * dy * 0.9; });
+    try {
+      window.parent.postMessage({ type: 'RX_IFRAME_WHEEL', deltaY: dy, deltaX: dx }, '*');
+    } catch (_) {}
+  }, { passive: false });
+
   var drag = null, last = 0, lastUV = null, lastT = 0;
   function hit(cx, cy) {
     var b = stage.getBoundingClientRect();

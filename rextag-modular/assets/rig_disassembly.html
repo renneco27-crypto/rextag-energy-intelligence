@@ -293,6 +293,15 @@
   });
   try { window.parent.postMessage({ type: 'RX_RIG_READY' }, '*'); } catch (_) {}
 
+  // Never trap vertical page scrolling inside this iframe: forward wheel events to parent
+  window.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var mult = e.deltaMode === 1 ? 40 : (e.deltaMode === 2 ? window.innerHeight : 1);
+    try {
+      window.parent.postMessage({ type: 'RX_IFRAME_WHEEL', deltaY: e.deltaY * mult, deltaX: e.deltaX * mult }, '*');
+    } catch (_) {}
+  }, { passive: false });
+
   // Drag to orbit + double-click to assemble/deglove
   var drag = false, lx = 0, ly = 0, rotY = -0.42, rotX = 0.14;
   canvas.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; ly = e.clientY; canvas.classList.add('drag'); });
