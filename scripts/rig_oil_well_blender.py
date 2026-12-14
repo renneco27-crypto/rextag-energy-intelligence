@@ -372,10 +372,10 @@ me_rod = bpy.data.meshes.new("RodMesh")
 obj_rod = bpy.data.objects.new("Rod", me_rod)
 bpy.context.collection.objects.link(obj_rod)
 obj_rod.location = Vector((0, 0, 0))
-for side, yoff in [("L", -0.026), ("R", 0.026)]:
-    add_cylinder(f"BridleCable_{side}", obj_rod, Vector((-0.708, yoff, 0.2385)), radius=0.0055, depth=0.367, rot_euler=(0, 0, 0), mat=mat_titanium, bevel_w=0.001)
-add_box("CarrierBar", obj_rod, Vector((-0.710, 0.0, 0.055)), (0.042, 0.088, 0.024), mat_gunmetal, bevel_w=0.004)
-add_cylinder("PolishedRod", obj_rod, Vector((-0.710, 0.0, -0.20)), radius=0.011, depth=0.54, rot_euler=(0, 0, 0), mat=mat_chrome, bevel_w=0.002)
+for side, yoff in [("L", -0.024), ("R", 0.024)]:
+    add_cylinder(f"BridleCable_{side}", obj_rod, Vector((-0.692, yoff, 0.230)), radius=0.0055, depth=0.355, rot_euler=(0, 0, 0), mat=mat_titanium, bevel_w=0.001)
+add_box("CarrierBar", obj_rod, Vector((-0.692, 0.0, 0.055)), (0.042, 0.088, 0.024), mat_gunmetal, bevel_w=0.004)
+add_cylinder("PolishedRod", obj_rod, Vector((-0.692, 0.0, -0.20)), radius=0.011, depth=0.54, rot_euler=(0, 0, 0), mat=mat_chrome, bevel_w=0.002)
 
 def join_children_into(parent_obj):
     children = [c for c in bpy.context.scene.objects if c.parent == parent_obj and c.type == 'MESH']
