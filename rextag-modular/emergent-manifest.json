@@ -1,0 +1,70 @@
+{
+  "source_file": "Rextag___Energy_Infrastructure_Inte (2).html",
+  "styles_file": "styles.css",
+  "runnable_js_files": [
+    "data-payload.js",
+    "helpers/helper-01.js",
+    "helpers/helper-02.js",
+    "helpers/helper-03.js",
+    "helpers/helper-04.js",
+    "app.bundle.js",
+    "payloads/rx-site-payload.js"
+  ],
+  "split_bundles": [
+    {
+      "bundle": "app.bundle.js",
+      "vendor": "vendor/vendor-prefix.js",
+      "app": "src/app.js",
+      "split_reason": "after_threejs_webglrenderer"
+    }
+  ],
+  "inline_replacements": [
+    {
+      "tag": "<link rel=\"stylesheet\" href=\"./styles.css\">",
+      "file": "styles.css",
+      "kind": "style"
+    },
+    {
+      "tag": "<script id=\"sp-network-replay\" src=\"./data-payload.js\"></script>",
+      "file": "data-payload.js",
+      "kind": "script",
+      "id_attr": " id=\"sp-network-replay\""
+    },
+    {
+      "tag": "<script src=\"./helpers/helper-01.js\"></script>",
+      "file": "helpers/helper-01.js",
+      "kind": "script",
+      "id_attr": ""
+    },
+    {
+      "tag": "<script src=\"./helpers/helper-02.js\"></script>",
+      "file": "helpers/helper-02.js",
+      "kind": "script",
+      "id_attr": ""
+    },
+    {
+      "tag": "<script src=\"./helpers/helper-03.js\"></script>",
+      "file": "helpers/helper-03.js",
+      "kind": "script",
+      "id_attr": ""
+    },
+    {
+      "tag": "<script src=\"./helpers/helper-04.js\"></script>",
+      "file": "helpers/helper-04.js",
+      "kind": "script",
+      "id_attr": ""
+    },
+    {
+      "tag": "<script src=\"./app.bundle.js\"></script>",
+      "file": "app.bundle.js",
+      "kind": "script",
+      "id_attr": ""
+    },
+    {
+      "tag": "<script id=\"rx-site-payload\" src=\"./payloads/rx-site-payload.js\"></script>",
+      "file": "payloads/rx-site-payload.js",
+      "kind": "script",
+      "id_attr": " id=\"rx-site-payload\""
+    }
+  ]
+}

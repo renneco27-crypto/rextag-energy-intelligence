@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rextag — Curved 3D Edge-Blur Sector Marquee</title>
+<style>
+  :root {
+    --page: #F5F4F0;
+    --ink: #111318;
+    --sub: #464B55;
+    --accent: #D94E0F;
+    --card: rgba(245, 244, 240, 0.78);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--page);
+    font-family: 'Onest', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    isolation: isolate;
+  }
+  .stage.drag { cursor: grabbing; }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .card {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(76%, 440px);
+    padding: 24px 28px;
+    border-radius: 22px;
+    background: rgba(245, 244, 240, 0.76);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 20px 52px rgba(10, 12, 16, 0.16);
+    text-align: center;
+    pointer-events: none;
+  }
+  .kicker {
+    display: inline-block;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .card h1 {
+    margin: 0;
+    font-weight: 500;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .card p {
+    margin: 12px auto 20px;
+    max-width: 38ch;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--sub);
+    text-wrap: pretty;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .links button {
+    pointer-events: auto;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background: #0A0C10;
+    border: 1px solid rgba(17, 19, 24, 0.16);
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
+  }
+  .links button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-label="Curved 3D edge-blur marquee of Rextag energy sectors"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  // Forward sector clicks to parent Rextag modal
+  document.querySelectorAll('.links button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-ind');
+      try { window.parent.postMessage({ type: 'RX_OPEN_INDUSTRY', id: id }, '*'); } catch (_) {}
+    });
+  });
+
+  // Use Three.js from CDN or parent bundle (works 100% offline too!)
+  function getThree() {
+    if (window.THREE) return {
+      WebGLRenderer: THREE.WebGLRenderer,
+      Scene: THREE.Scene,
+      PerspectiveCamera: THREE.PerspectiveCamera,
+      CanvasTexture: THREE.CanvasTexture,
+      BufferGeometry: THREE.BufferGeometry,
+      BufferAttribute: THREE.BufferAttribute,
+      ShaderMaterial: THREE.ShaderMaterial,
+      Mesh: THREE.Mesh,
+      Raycaster: THREE.Raycaster,
+      LinearFilter: THREE.LinearFilter,
+      DoubleSide: THREE.DoubleSide
+    };
+    try {
+      if (window.parent && window.parent.__RX_THREE) {
+        var t = window.parent.__RX_THREE;
+        return Object.assign({ LinearFilter: 1006, DoubleSide: 2 }, t);
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  var photoUrls = [
+    'images/rextag/ind-upstream.webp',
+    'images/rextag/ind-midstream.webp',
+    'images/rextag/ind-downstream.webp',
+    'images/rextag/ind-power.webp',
+    'images/rextag/ind-telecom.webp',
+    'images/rextag/ind-other.webp',
+    'images/rextag/hero-refinery.webp',
+    'images/rextag/world-map.webp'
+  ];
+  var loaded = photoUrls.map(function () { return new Image(); });
+  var hasDataImgs = false;
+  function loadSources(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach(function (src, idx) {
+      if (loaded[idx] && src) { loaded[idx].src = src; }
+    });
+    hasDataImgs = true;
+  }
+  // Request non-tainted data-URI images from parent (avoids file:// WebGL canvas taint!)
+  window.addEventListener('message', function (ev) {
+    if (ev.data && ev.data.type === 'RX_MARQUEE_IMGS' && ev.data.imgs) {
+      loadSources(ev.data.imgs);
+    }
+  });
+  try { window.parent.postMessage({ type: 'RX_MARQUEE_READY' }, '*'); } catch (_) {}
+  // Fallback for HTTP/standalone preview
+  if (location.protocol !== 'file:') { loadSources(photoUrls); }
+
+  var widths = [1.45, 1.05, 1.7, 1.2, 1.5, 1.1, 1.6, 1.25];
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stage = document.getElementById('stage');
+  var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  var speeds = [-26, 20, -34], hw = [1, 1.35, 1];
+  var rows = speeds.map(function (sp, ri) {
+    var imgs = [];
+    for (var k = 0; k < 8; k++) {
+      var n = (k + ri * 3) % 8;
+      imgs.push({ n: n, im: loaded[n] });
+    }
+    return { imgs: imgs, base: reduce ? 0 : sp, off: ri * 140, vel: 0, y: 0, h: 0, set: 1, gap: 16 };
+  });
+
+  var W = 1, H = 1, K = 1;
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function layout() {
+    var pad = H * 0.032, gap = H * 0.032, tot = hw[0] + hw[1] + hw[2], avail = H - 2 * pad - 2 * gap, y = pad;
+    rows.forEach(function (r, i) {
+      r.h = avail * hw[i] / tot;
+      r.y = y;
+      y += r.h + gap;
+      var g = W * 0.022;
+      r.gap = g;
+      r.set = r.imgs.reduce(function (a, o) { return a + widths[o.n] * r.h + g; }, 0);
+    });
+  }
+  function draw() {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    rows.forEach(function (r) {
+      var x = -(((r.off * K) % r.set) + r.set) % r.set;
+      for (var rep = 0; rep < 3; rep++) {
+        var cx = x + rep * r.set;
+        r.imgs.forEach(function (o) {
+          var w = widths[o.n] * r.h;
+          if (cx < W && cx + w > 0) {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,.30)';
+            ctx.shadowBlur = H * 0.022;
+            ctx.shadowOffsetY = H * 0.010;
+            ctx.fillStyle = '#181b22';
+            rr(cx, r.y, w, r.h, H * 0.024);
+            ctx.fill();
+            ctx.restore();
+            if (o.im.complete && o.im.naturalWidth) {
+              ctx.save();
+              rr(cx, r.y, w, r.h, H * 0.024);
+              ctx.clip();
+              var ia = o.im.naturalWidth / o.im.naturalHeight, ta = w / r.h;
+              var sw = ia > ta ? o.im.naturalHeight * ta : o.im.naturalWidth;
+              var sh = ia > ta ? o.im.naturalHeight : o.im.naturalWidth / ta;
+              ctx.drawImage(o.im, (o.im.naturalWidth - sw) / 2, (o.im.naturalHeight - sh) / 2, sw, sh, cx, r.y, w, r.h);
+              ctx.restore();
+            }
+          }
+          cx += w + r.gap;
+        });
+      }
+    });
+  }
+
+  // Exact 3D curved box mesh + chromatic edge-blur shader from Edge blur marquee hero.html
+  var T = getThree();
+  var gl = false, renderer, scene, cam, tex, mat, mesh, ray;
+  var mT = [0, 0], mC = [0, 0];
+  // Widescreen curved-box dimensions so 3 drifting photo rows span 100% edge-to-edge with zero black sidebars
+  var FX = 2.05, FY = 0.76, R = 0.14, SX = 3.15, SY = 1.65, D = 1.95;
+  function bend(s, f) {
+    var a = Math.abs(s), g = s < 0 ? -1 : 1, q = a - f;
+    if (q <= 0) return [s, 0];
+    var c = R * Math.PI / 2;
+    if (q <= c) {
+      var th = q / R;
+      return [g * (f + R * Math.sin(th)), R * (1 - Math.cos(th))];
+    }
+    return [g * (f + R), R + (q - c)];
+  }
+  if (T) {
+    try {
+      var glc = document.createElement('canvas');
+      stage.insertBefore(glc, stage.firstChild);
+      renderer = new T.WebGLRenderer({ canvas: glc, antialias: true });
+      renderer.setClearColor(0xF5F4F0, 1);
+      scene = new T.Scene();
+      cam = new T.PerspectiveCamera(60, 4 / 3, 0.1, 20);
+      tex = new T.CanvasTexture(cv);
+      tex.minFilter = T.LinearFilter;
+      tex.generateMipmaps = false;
+      var nx = 140, ny = 105, pos = [], uvs = [], wr = [], idx = [], i, j;
+      for (j = 0; j <= ny; j++) {
+        var v = j / ny, sy = (v - 0.5) * 2 * SY, by = bend(sy, FY);
+        for (i = 0; i <= nx; i++) {
+          var u = i / nx, sx = (u - 0.5) * 2 * SX, bx = bend(sx, FX);
+          pos.push(bx[0], by[0], -D + bx[1] + by[1]);
+          uvs.push(u, v);
+          wr.push(Math.min(1, Math.max(Math.abs(sx) - FX, 0) / (SX - FX) + Math.max(Math.abs(sy) - FY, 0) / (SY - FY)));
+        }
+      }
+      for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+        var p = j * (nx + 1) + i, q = p + nx + 1;
+        idx.push(p, q, p + 1, p + 1, q, q + 1);
+      }
+      var geo = new T.BufferGeometry();
+      geo.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3));
+      geo.setAttribute('uv', new T.BufferAttribute(new Float32Array(uvs), 2));
+      geo.setAttribute('wrap', new T.BufferAttribute(new Float32Array(wr), 1));
+      geo.setIndex(idx);
+      geo.computeBoundingSphere();
+      mat = new T.ShaderMaterial({
+        side: T.DoubleSide,
+        uniforms: { t: { value: tex } },
+        vertexShader: 'attribute float wrap;varying vec2 vu;varying float vw;void main(){vu=uv;vw=wrap;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+        fragmentShader: 'precision highp float;uniform sampler2D t;varying vec2 vu;varying float vw;' +
+          'float ch(vec2 u,int c){if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return 1.;vec3 s=texture2D(t,u).rgb;return c==0?s.r:(c==1?s.g:s.b);}' +
+          'void main(){float e=vw*vw;float ca=.003+.05*e;float rad=.0008+.022*e;vec2 dd=vu-.5;vec3 acc=vec3(0.);' +
+          'for(int i=0;i<14;i++){float f=float(i);float an=f*2.39996;float rr=sqrt((f+.5)/14.)*rad;vec2 o=vec2(cos(an),sin(an))*rr;' +
+          'acc+=vec3(ch(.5+(dd+o)*(1.+ca),0),ch(.5+dd+o,1),ch(.5+(dd+o)*(1.-ca),2));}' +
+          'acc/=14.;acc=mix(acc,vec3(1.),e*.2);gl_FragColor=vec4(acc,1.);}'
+      });
+      mesh = new T.Mesh(geo, mat);
+      scene.add(mesh);
+      ray = new T.Raycaster();
+      gl = true;
+    } catch (err) {
+      gl = false;
+      stage.insertBefore(cv, stage.firstChild);
+    }
+  } else {
+    stage.insertBefore(cv, stage.firstChild);
+  }
+
+  function size() {
+    var cw = stage.clientWidth || 1200, ch = stage.clientHeight || 620, d = Math.min(devicePixelRatio || 1, 2);
+    W = cv.width = Math.round(cw * d);
+    H = cv.height = Math.round(ch * d);
+    K = d;
+    layout();
+    if (gl) {
+      renderer.setPixelRatio(d);
+      renderer.setSize(cw, ch, false);
+      cam.aspect = cw / ch;
+      cam.updateProjectionMatrix();
+    }
+  }
+  addEventListener('resize', size);
+  size();
+
+  // Receive vertical scroll impulse from parent window
+  window.addEventListener('message', function (ev) {
+    if (ev.data && ev.data.type === 'RX_SCROLL_DELTA') {
+      var dy = ev.data.dy || 0;
+      rows.forEach(function (r, idx) { r.vel += (idx % 2 === 0 ? 1 : -1) * dy * 1.6; });
+    }
+  });
+
+  var drag = null, last = 0, lastUV = null, lastT = 0;
+  function hit(cx, cy) {
+    var b = stage.getBoundingClientRect();
+    if (!gl) return { x: (cx - b.left) / b.width, y: 1 - (cy - b.top) / b.height };
+    ray.setFromCamera({ x: ((cx - b.left) / b.width) * 2 - 1, y: -(((cy - b.top) / b.height) * 2 - 1) }, cam);
+    var h = ray.intersectObject(mesh)[0];
+    return h ? { x: h.uv.x, y: h.uv.y } : null;
+  }
+  function rowAt(uv) {
+    var py = (1 - uv.y) * H, best = rows[0], bd = 1e9;
+    rows.forEach(function (r) {
+      var c = r.y + r.h / 2, d = Math.abs(py - c);
+      if (py >= r.y && py <= r.y + r.h) d = 0;
+      if (d < bd) { bd = d; best = r; }
+    });
+    return best;
+  }
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) return;
+    var h = hit(e.clientX, e.clientY);
+    if (!h) return;
+    drag = rowAt(h); drag.vel = 0; lastUV = h; lastT = performance.now();
+    stage.classList.add('drag');
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', function (e) {
+    var b = stage.getBoundingClientRect();
+    mT = [((e.clientX - b.left) / b.width - 0.5) * 2, -((e.clientY - b.top) / b.height - 0.5) * 2];
+    if (!drag) return;
+    var h = hit(e.clientX, e.clientY);
+    if (!h) return;
+    var now = performance.now(), dx = (h.x - lastUV.x) * W / K;
+    drag.off -= dx;
+    drag.vel = -dx / Math.max(1, now - lastT) * 1000;
+    lastUV = h; lastT = now;
+  });
+  stage.addEventListener('pointerleave', function () { mT = [0, 0]; });
+  function end() { if (drag) { drag = null; stage.classList.remove('drag'); } }
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+
+  function tick(t) {
+    var dt = Math.min(0.05, (t - last) / 1000 || 0);
+    last = t;
+    rows.forEach(function (r) {
+      if (r !== drag) {
+        r.vel += (0 - r.vel) * Math.min(1, dt * 2.4);
+        r.off += (r.base + r.vel) * dt;
+      }
+    });
+    draw();
+    if (gl) {
+      mC[0] += (mT[0] - mC[0]) * Math.min(1, dt * 3.5);
+      mC[1] += (mT[1] - mC[1]) * Math.min(1, dt * 3.5);
+      cam.position.set(mC[0] * 0.22, mC[1] * 0.14, 0);
+      cam.lookAt(0, 0, -D);
+      cam.updateMatrixWorld();
+      tex.needsUpdate = true;
+      renderer.render(scene, cam);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
