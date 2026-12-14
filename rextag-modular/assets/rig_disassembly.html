@@ -120,13 +120,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function () {
-  // Radial CAD degloved explosion vectors (Iron Man / Tony Stark exploded assembly)
+  // Radial CAD degloved explosion vectors + M3 Expressive Spatial lock delays
   var SPECS = {
-    Beam:   { vec: [-0.08, 0.56, 0.0],  rot: [0.0, 0.0, 0.10],  anchor: [-0.25, 0.08, 0.0] },
-    Rod:    { vec: [-0.52, 0.06, 0.0],  rot: [0.0, 0.0, -0.05], anchor: [-0.69, 0.02, 0.0] },
-    Pitman: { vec: [0.36, 0.34, -0.26], rot: [-0.08, 0.14, 0.12], anchor: [0.0, -0.14, 0.0] },
-    Crank:  { vec: [0.54, 0.02, 0.24],  rot: [0.14, 0.22, -0.12], anchor: [0.0, 0.0, 0.0] },
-    Base:   { vec: [0.0, -0.26, 0.0],   rot: [0.0, 0.0, 0.0],   anchor: [0.05, -0.22, 0.0] }
+    Beam:   { vec: [-0.08, 0.50, 0.0],  rot: [0.0, 0.0, 0.10],   anchor: [-0.25, 0.08, 0.0], delay: 0.22, stiff: 210, damp: 14.5 },
+    Rod:    { vec: [-0.48, 0.06, 0.0],  rot: [0.0, 0.0, -0.05],  anchor: [-0.69, 0.02, 0.0], delay: 0.15, stiff: 240, damp: 15.5 },
+    Pitman: { vec: [0.34, 0.30, -0.24], rot: [-0.08, 0.14, 0.12],anchor: [0.0, -0.14, 0.0],  delay: 0.10, stiff: 260, damp: 16.0 },
+    Crank:  { vec: [0.50, 0.02, 0.22],  rot: [0.14, 0.22, -0.12],anchor: [0.0, 0.0, 0.0],    delay: 0.05, stiff: 280, damp: 16.5 },
+    Base:   { vec: [0.0, -0.24, 0.0],   rot: [0.0, 0.0, 0.0],    anchor: [0.05, -0.22, 0.0], delay: 0.00, stiff: 300, damp: 17.5 }
   };
 
   var canvas = document.getElementById('gl');
@@ -138,7 +138,7 @@
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.05, 50);
-  camera.position.set(0.0, 0.28, 2.75);
+  camera.position.set(0.0, 0.22, 3.12);
   camera.lookAt(0, 0.04, 0);
 
   // Crisp bright white-studio cyclorama lighting
@@ -271,24 +271,54 @@
         grp.add(new THREE.Mesh(g, mats[pr.material || 0]));
       });
       rigRoot.add(grp);
-      var sp = SPECS[keyName] || { vec: [0, 0.25, 0], rot: [0, 0, 0], anchor: [0, 0, 0] };
+      var sp = SPECS[keyName] || { vec: [0, 0.25, 0], rot: [0, 0, 0], anchor: [0, 0, 0], delay: 0.1, stiff: 220, damp: 15 };
       parts[keyName] = {
         grp: grp,
         basePos: grp.position.clone(),
         expVec: new THREE.Vector3(sp.vec[0], sp.vec[1], sp.vec[2]),
         expRot: new THREE.Vector3(sp.rot[0], sp.rot[1], sp.rot[2]),
         anchor: new THREE.Vector3(sp.anchor[0], sp.anchor[1], sp.anchor[2]),
-        cur: 0.0,
+        cur: 1.0,
         vel: 0.0,
-        stiffness: 95 + Math.random() * 40,
-        damping: 11.5
+        delay: sp.delay || 0,
+        stiffness: sp.stiff || 220,
+        damping: sp.damp || 15.0,
+        locked: false
       };
     });
+  }
+
+  var combineTriggeredAt = 0;
+  var recoilPos = new THREE.Vector3(0, 0, 0);
+  var recoilPosVel = new THREE.Vector3(0, 0, 0);
+  var recoilRot = new THREE.Vector3(0, 0, 0);
+  var recoilRotVel = new THREE.Vector3(0, 0, 0);
+
+  function triggerImpact(ix, iy, iz, rx, ry, rz) {
+    recoilPosVel.x += ix;
+    recoilPosVel.y += iy;
+    recoilPosVel.z += iz;
+    recoilRotVel.x += rx;
+    recoilRotVel.y += ry;
+    recoilRotVel.z += rz;
+  }
+
+  function setExplodeState(val) {
+    if (val === targetExplode) return;
+    targetExplode = val;
+    if (val < 0.5) {
+      combineTriggeredAt = performance.now();
+      Object.keys(parts).forEach(function (k) { parts[k].locked = false; });
+    }
   }
 
   window.addEventListener('message', function (ev) {
     if (ev.data && ev.data.type === 'RX_RIG_GLB' && ev.data.buf) {
       loadGlbBuffer(ev.data.buf, ev.data.env);
+    }
+    if (ev.data && ev.data.type === 'RX_RIG_SCROLL') {
+      // Scroll past 48% of panel -> Tony Stark combine + impact recoil; scroll back up -> deglove
+      setExplodeState(ev.data.p >= 0.48 ? 0.0 : 1.0);
     }
   });
   try { window.parent.postMessage({ type: 'RX_RIG_READY' }, '*'); } catch (_) {}
@@ -312,7 +342,10 @@
     lx = e.clientX; ly = e.clientY;
   });
   window.addEventListener('pointerup', function () { drag = false; canvas.classList.remove('drag'); });
-  canvas.addEventListener('dblclick', function () { targetExplode = targetExplode > 0.5 ? 0 : 1; });
+  canvas.addEventListener('dblclick', function () {
+    setExplodeState(targetExplode > 0.5 ? 0.0 : 1.0);
+    if (targetExplode < 0.5) triggerImpact(-0.35, -0.55, -0.4, 0.45, -0.35, 0.5);
+  });
 
   var W = 1, H = 1;
   function resize() {
@@ -330,22 +363,47 @@
     var dt = Math.min(0.04, (t - last) / 1000 || 0.016);
     last = t;
     if (!drag) rotY += dt * 0.16;
-    rigRoot.rotation.set(rotX, rotY, 0);
+
+    // M3 Expressive Spatial Spring for whole-rig kinetic impact recoil
+    var rStiff = 320, rDamp = 15.5;
+    recoilPosVel.addScaledVector(recoilPos, -rStiff * dt).addScaledVector(recoilPosVel, -rDamp * dt);
+    recoilPos.addScaledVector(recoilPosVel, dt);
+    recoilRotVel.addScaledVector(recoilRot, -rStiff * dt).addScaledVector(recoilRotVel, -rDamp * dt);
+    recoilRot.addScaledVector(recoilRotVel, dt);
+
+    rigRoot.position.copy(recoilPos);
+    rigRoot.rotation.set(rotX + recoilRot.x, rotY + recoilRot.y, recoilRot.z);
     rigRoot.updateMatrixWorld(true);
 
-    // Subtle floating breath + spring-damper deglove physics
-    var breath = Math.sin(t * 0.0014) * 0.04;
+    // Subtle floating breath when exploded + staggered M3 Expressive spatial snap-combine with impact
+    var breath = Math.sin(t * 0.0014) * 0.035;
+    var sinceCombine = (performance.now() - combineTriggeredAt) / 1000;
     Object.keys(parts).forEach(function (k) {
       var p = parts[k];
-      var goal = targetExplode + (targetExplode > 0.5 ? breath : 0);
+      var goal = targetExplode > 0.5
+        ? (targetExplode + breath)
+        : (sinceCombine >= p.delay ? 0.0 : 1.0);
       var acc = p.stiffness * (goal - p.cur) - p.damping * p.vel;
       p.vel += acc * dt;
       p.cur += p.vel * dt;
+
+      // Kinetic impact hit when part snaps home (like Tony Stark's armor/glove locking under impact)
+      if (targetExplode < 0.5 && !p.locked && p.cur <= 0.08 && p.vel < -0.4) {
+        p.locked = true;
+        var sign = (k === 'Rod' || k === 'Beam') ? -1 : 1;
+        triggerImpact(sign * 0.24, -0.32, -0.22, 0.26, sign * 0.18, sign * -0.34);
+      }
+
       p.grp.position.copy(p.basePos).addScaledVector(p.expVec, p.cur);
       p.grp.rotation.set(p.expRot.x * p.cur, p.expRot.y * p.cur, p.expRot.z * p.cur);
 
       // Project 3D part anchor to 2D screen space and draw elbow leader arrow from callout div
       if (lines[k]) {
+        var fade = Math.max(0.22, Math.min(1, p.cur * 0.85 + 0.18));
+        lines[k].el.style.opacity = fade.toFixed(2);
+        lines[k].path.style.opacity = fade.toFixed(2);
+        dots[k].style.opacity = fade.toFixed(2);
+
         p.grp.updateMatrixWorld(true);
         tmpV.copy(p.anchor).applyMatrix4(p.grp.matrixWorld).project(camera);
         var tx = (tmpV.x * 0.5 + 0.5) * W;
