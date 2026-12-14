@@ -1481,6 +1481,20 @@ const Fx = Math.PI / 180;
       if (this.whiteEl) {
         this.whiteEl.style.opacity = s.toFixed(3);
       }
+      if (this.reenterOrbital) {
+        if (!this._reenterInit) {
+          this._reenterInit = true;
+          this.camPos.copy(this.K.s1[0].pos).multiplyScalar(this.zoomK);
+          this.camUp.set(0, 1, 0);
+          this.camLook.set(0, 2.35, 0);
+        }
+        this.tgtPos.copy(this.K.s1[0].pos).multiplyScalar(this.zoomK);
+        this.tgtLook.set(0, this.reenterPhase === 1 ? 1.15 : this.K.s1[0].look.y, 0);
+        this.tgtFov = this.K.s1[0].fov;
+        this.heroTurbine.visible = false;
+        this.starMesh.visible = true;
+        this.starMat.opacity = this.reenterPhase === 1 ? 0 : 1;
+      }
       if (this.heroTurbine.visible) {
         this.heroTurbine.userData.lean.rotation.y += e * 0.35;
       }
