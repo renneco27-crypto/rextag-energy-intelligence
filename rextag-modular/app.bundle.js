@@ -1483,23 +1483,7 @@ const Fx = Math.PI / 180;
       if (this.whiteEl) {
         this.whiteEl.style.opacity = s.toFixed(3);
       }
-      if (this.reenterOrbital) {
-        if (!this._reenterInit) {
-          this._reenterInit = true;
-          this.camPos.copy(this.K.s1[0].pos).multiplyScalar(this.zoomK);
-          this.camUp.set(0, 1, 0);
-          this.camLook.set(0, 3.65, 0);
-        }
-        this.tgtPos.copy(this.K.s1[0].pos).multiplyScalar(this.zoomK);
-        this.tgtLook.set(0, this.reenterPhase === 1 ? 2.85 : this.K.s1[0].look.y, 0);
-        this.tgtFov = this.K.s1[0].fov;
-        this.heroTurbine.visible = false;
-        this.earthGroup.visible = true;
-        this.starMesh.visible = true;
-        this.starMat.opacity = this.reenterPhase === 1 ? 0 : 1;
-        this.lightsU = 1.55;
-        this.canvas.style.opacity = '1';
-      } else if (this.active === 's5' || this.active === 's7' || this.active === 's8') {
+      if (this.active === 's5' || this.active === 's7' || this.active === 's8') {
         const _s8El = document.getElementById('s8');
         const _s8Enter = _s8El
           ? zx(
@@ -1517,7 +1501,8 @@ const Fx = Math.PI / 180;
             .copy(this.layerCenter)
             .addScaledVector(this.UP, _enterDrop);
           this.heroTurbine.scale.setScalar(1.35);
-          this.heroTurbine.userData.lean.rotation.y = -0.42;
+          // Match rig_disassembly.html orientation (basis +Z is +TAN = away from camera, so +PI aligns it)
+          this.heroTurbine.userData.lean.rotation.y = Math.PI - 0.42;
           this.tgtPos.copy(this.K.s8[0].pos).multiplyScalar(this.zoomK);
           this.tgtLook.copy(this.K.s8[0].look);
           this.tgtFov = this.K.s8[0].fov;
@@ -1525,7 +1510,7 @@ const Fx = Math.PI / 180;
       } else {
         this.canvas.style.opacity = '1';
       }
-      if (this.heroTurbine.visible && !this.reenterOrbital && this.active !== 's8') {
+      if (this.heroTurbine.visible && this.active !== 's8') {
         this.heroTurbine.userData.lean.rotation.y += e * 0.35;
       }
       const o = this.reduced ? 1 : 1 - Math.exp(-e * 5.2);
@@ -4455,34 +4440,104 @@ const Fx = Math.PI / 180;
   function vb(_p) {
     let { innerRef: t } = _p;
     const [warpPhase, setWarpPhase] = (0, e.useState)(0);
+    const portalRef = (0, e.useRef)(null);
+    const phaseRef = (0, e.useRef)(0);
+    (0, e.useEffect)(() => {
+      phaseRef.current = warpPhase;
+    }, [warpPhase]);
+    (0, e.useEffect)(() => {
+      if (warpPhase === 0 || !portalRef.current) return;
+      const cv = portalRef.current;
+      let ren;
+      try {
+        ren = new kx({ canvas: cv, alpha: true, antialias: true });
+      } catch (_) {
+        return;
+      }
+      ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      ren.setSize(window.innerWidth, window.innerHeight, false);
+      ren.setClearColor(0, 0);
+      const sc = new Of();
+      const cam = new Lv(40, window.innerWidth / window.innerHeight, 0.1, 100);
+      const zk = window.innerWidth < 768 ? 1.15 : 1;
+      cam.position.set(0, 2.35 * zk, 6.7 * zk);
+      sc.add(new Uv(14674175, 0.75));
+      const dl = new Iv(16773596, 1.35);
+      dl.position.set(5, 3, 4);
+      sc.add(dl);
+      const tl = new yv();
+      const mapD = tl.load('/textures/earth-dark.jpg');
+      const mapN = tl.load('/textures/earth-night.jpg');
+      mapD.colorSpace = Bd;
+      mapN.colorSpace = Bd;
+      const earthM = new eg(
+        new Ig(2, 64, 48),
+        new Hg({
+          map: mapD,
+          emissive: new If(16771266),
+          emissiveMap: mapN,
+          emissiveIntensity: 1.45,
+          roughness: 0.72,
+          metalness: 0.08,
+        }),
+      );
+      earthM.rotation.y = (window.__world && window.__world.spin) || 0;
+      sc.add(earthM);
+      const atmoM = new eg(
+        new Ig(2.08, 48, 36),
+        new Bg({
+          transparent: true,
+          depthWrite: false,
+          side: 1,
+          vertexShader:
+            'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+          fragmentShader:
+            'varying vec3 vN; varying vec3 vV; void main(){ float f=pow(clamp(1.0-abs(dot(vN,vV)),0.0,1.0),3.2); gl_FragColor=vec4(0.32,0.68,1.0,f*0.72); }',
+        }),
+      );
+      sc.add(atmoM);
+      let lookY = 4.6;
+      let raf = 0;
+      let alive = true;
+      const onRes = () => {
+        ren.setSize(window.innerWidth, window.innerHeight, false);
+        cam.aspect = window.innerWidth / window.innerHeight;
+        cam.updateProjectionMatrix();
+      };
+      window.addEventListener('resize', onRes);
+      const renderLoop = () => {
+        if (!alive) return;
+        raf = requestAnimationFrame(renderLoop);
+        const ph = phaseRef.current;
+        const targetY = ph === 1 ? 3.15 : 2.4;
+        lookY += (targetY - lookY) * 0.085;
+        earthM.rotation.y += 0.0012;
+        cam.lookAt(0, lookY, 0);
+        ren.render(sc, cam);
+      };
+      renderLoop();
+      return () => {
+        alive = false;
+        cancelAnimationFrame(raf);
+        window.removeEventListener('resize', onRes);
+        ren.dispose();
+      };
+    }, [warpPhase > 0]);
     const loopToTitle = (0, e.useCallback)(() => {
       if (warpPhase > 0) return;
       setWarpPhase(1);
-      window.dispatchEvent(new CustomEvent('rx-reenter-phase', { detail: 1 }));
-      if (window.__world) {
-        window.__world.reenterOrbital = true;
-        window.__world.reenterPhase = 1;
-      }
       setTimeout(() => {
         setWarpPhase(2);
-        window.dispatchEvent(new CustomEvent('rx-reenter-phase', { detail: 2 }));
-        if (window.__world) {
-          window.__world.reenterPhase = 2;
-        }
       }, 680);
       setTimeout(() => {
-        if (window.__world) {
-          window.__world.reenterOrbital = false;
-          window.__world.reenterPhase = 0;
-        }
-        window.dispatchEvent(new CustomEvent('rx-reenter-phase', { detail: 0 }));
         if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
           window.__lenis.scrollTo(0, { immediate: true });
         } else {
           window.scrollTo(0, 0);
         }
         window.dispatchEvent(new CustomEvent('rx-hero-reenter'));
-        setTimeout(() => setWarpPhase(0), 180);
+        setWarpPhase(3);
+        setTimeout(() => setWarpPhase(0), 280);
       }, 1340);
     }, [warpPhase]);
     (0, e.useEffect)(() => {
@@ -4514,6 +4569,21 @@ const Fx = Math.PI / 180;
       className: 'relative',
       style: { zIndex: 20, background: 'transparent' },
       children: [
+        warpPhase > 0 &&
+          (0, B.jsx)('canvas', {
+            ref: portalRef,
+            'aria-hidden': 'true',
+            style: {
+              position: 'fixed',
+              inset: 0,
+              width: '100vw',
+              height: '100vh',
+              zIndex: 99990,
+              pointerEvents: 'none',
+              opacity: warpPhase === 3 ? 0 : 1,
+              transition: 'opacity 0.26s ease',
+            },
+          }),
         (0, B.jsx)('div', {
           style: {
             minHeight: '92vh',

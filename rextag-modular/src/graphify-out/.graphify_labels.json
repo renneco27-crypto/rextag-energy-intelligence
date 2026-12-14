@@ -4,10 +4,10 @@
   "2": "eb",
   "3": "UI: end end",
   "4": "Kx (ReactComponent | Flagship Solutions, Gas Siting for Data Centers, High-capacity gas tie-ins, substations &  | <header>, <div>, <a>, <span>, useState)",
-  "5": ".buildWorld",
+  "5": "UI: number",
   "6": "$x (ReactComponent | 0 0 32 32, aria-hidden, circle, 1.7 | <svg>, <rect>, <circle>, <path>)",
   "7": "vb (ReactComponent | Upstream Oil and Gas, 5M+ oil & gas wells, permits, completions, production & basin acreag | <section#s8>, <div>, <button>, <span>, useState)",
-  "8": "Sb",
+  "8": "xb",
   "9": "ASSETS_MANIFEST.md",
   "10": "oil-well-opt.GLB_INSPECT.md",
   "11": "SYMBOL_GRAPH.md",
@@ -32,6 +32,7 @@
   "30": "XS (Function)",
   "31": "YS (Function)",
   "32": "zx (MathOrGeometryHelper)",
+  "33": "3D Model GLB: oil-well-opt.glb",
   "96": "Site Payload: rx-site-payload.js (4,607 lines)",
   "98": "UI: resize"
 }
