@@ -13,24 +13,61 @@ for m in list(bpy.data.meshes):
     bpy.data.meshes.remove(m, do_unlink=True)
 
 # ---------------------------------------------------------------------------
-# 1. INDUSTRIAL STEEL & REXTAG ORANGE PBR MATERIALS (matches reference image)
+# 1. REALISTIC CC0 PBR MATERIALS (Poly Haven metal_plate / blue_metal_plate / brushed_concrete)
 # ---------------------------------------------------------------------------
-def make_pbr_mat(name, color, metallic=0.82, roughness=0.38):
+PBR_DIR = r"c:\Users\yuze2\Documents\antigravity\keen-maxwell\assets\textures\pbr\prepared"
+
+_img_cache = {}
+def load_pbr_img(filename, colorspace="sRGB"):
+    key = (filename, colorspace)
+    if key in _img_cache:
+        return _img_cache[key]
+    path = os.path.join(PBR_DIR, filename)
+    img = bpy.data.images.load(path, check_existing=True)
+    img.colorspace_settings.name = colorspace
+    img.pack()
+    _img_cache[key] = img
+    return img
+
+def make_pbr_mat(name, albedo_file, arm_file, nor_file=None, normal_strength=0.85):
     mat = bpy.data.materials.get(name) or bpy.data.materials.new(name=name)
     mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
-    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
-    bsdf.inputs["Metallic"].default_value = metallic
-    bsdf.inputs["Roughness"].default_value = roughness
+    nt = mat.node_tree
+    nodes = nt.nodes
+    links = nt.links
+    bsdf = nodes.get("Principled BSDF")
+
+    # Albedo / Base Color (sRGB)
+    tex_alb = nodes.new("ShaderNodeTexImage")
+    tex_alb.image = load_pbr_img(albedo_file, "sRGB")
+    links.new(tex_alb.outputs["Color"], bsdf.inputs["Base Color"])
+
+    # Packed ARM map (R=AO, G=Roughness, B=Metallic) — glTF 2.0 native layout
+    tex_arm = nodes.new("ShaderNodeTexImage")
+    tex_arm.image = load_pbr_img(arm_file, "Non-Color")
+    sep = nodes.new("ShaderNodeSeparateColor")
+    links.new(tex_arm.outputs["Color"], sep.inputs["Color"])
+    links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
+    links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
+
+    # Tangent-space OpenGL Normal Map
+    if nor_file:
+        tex_nor = nodes.new("ShaderNodeTexImage")
+        tex_nor.image = load_pbr_img(nor_file, "Non-Color")
+        nrm = nodes.new("ShaderNodeNormalMap")
+        nrm.inputs["Strength"].default_value = normal_strength
+        links.new(tex_nor.outputs["Color"], nrm.inputs["Color"])
+        links.new(nrm.outputs["Normal"], bsdf.inputs["Normal"])
+
     return mat
 
-# Satin forged gunmetal & brushed steel (industrial matte-satin metal, NOT glossy black plastic!)
-mat_gunmetal = make_pbr_mat("RigGunmetal", (0.24, 0.26, 0.29), metallic=0.86, roughness=0.40)
-mat_titanium = make_pbr_mat("RigTitanium", (0.46, 0.49, 0.53), metallic=0.88, roughness=0.34)
-mat_darkiron = make_pbr_mat("RigDarkIron", (0.14, 0.16, 0.18), metallic=0.82, roughness=0.46)
-mat_chrome   = make_pbr_mat("RigChrome",   (0.84, 0.87, 0.90), metallic=0.96, roughness=0.16)
-mat_orange   = make_pbr_mat("RigOrange",   (0.92, 0.32, 0.02), metallic=0.18, roughness=0.34)
-mat_concrete = make_pbr_mat("RigConcrete", (0.34, 0.33, 0.31), metallic=0.05, roughness=0.84)
+# Real photographic CC0 industrial PBR materials
+mat_gunmetal = make_pbr_mat("RigGunmetal", "gunmetal_albedo.jpg", "gunmetal_arm.jpg", "gunmetal_nor.jpg", normal_strength=0.85)
+mat_titanium = make_pbr_mat("RigTitanium", "titanium_albedo.jpg", "titanium_arm.jpg", "gunmetal_nor.jpg", normal_strength=0.65)
+mat_darkiron = make_pbr_mat("RigDarkIron", "darkiron_albedo.jpg", "darkiron_arm.jpg", "darkiron_nor.jpg", normal_strength=0.95)
+mat_chrome   = make_pbr_mat("RigChrome",   "chrome_albedo.jpg",   "chrome_arm.jpg",   "gunmetal_nor.jpg", normal_strength=0.22)
+mat_orange   = make_pbr_mat("RigOrange",   "orange_albedo.jpg",   "orange_arm.jpg",   "orange_nor.jpg",   normal_strength=0.70)
+mat_concrete = make_pbr_mat("RigConcrete", "concrete_albedo.jpg", "concrete_arm.jpg", "concrete_nor.jpg", normal_strength=1.00)
 
 # ---------------------------------------------------------------------------
 # 2. GEOMETRY HELPERS (Crisp beveled CAD primitives + clean normals)
@@ -618,6 +655,28 @@ def join_children_into(parent_obj):
     merged.name = name
     return merged
 
+def apply_box_uvs(obj, scale=2.4):
+    """Deterministic world-scale triplanar box UV projection (zero stretching on beams, pipes & horsehead)."""
+    me = obj.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    uv_layer = bm.loops.layers.uv.verify()
+    for face in bm.faces:
+        n = face.normal
+        ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+        for loop in face.loops:
+            co = loop.vert.co
+            if ax >= ay and ax >= az:
+                u, v = co.y * scale, co.z * scale
+            elif ay >= ax and ay >= az:
+                u, v = co.x * scale, co.z * scale
+            else:
+                u, v = co.x * scale, co.y * scale
+            loop[uv_layer].uv = (u, v)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+
 m_base  = join_children_into(obj_base)
 m_beam  = join_children_into(obj_beam)
 m_crank = join_children_into(obj_crank)
@@ -625,6 +684,7 @@ m_pit   = join_children_into(obj_pit)
 m_rod   = join_children_into(obj_rod)
 
 for o in [m_base, m_beam, m_crank, m_pit, m_rod]:
+    apply_box_uvs(o, scale=2.4)
     print(f"  {o.name}: loc={tuple(round(v,4) for v in o.location)}, verts={len(o.data.vertices)}, faces={len(o.data.polygons)}")
 
 bpy.ops.export_scene.gltf(
@@ -634,5 +694,7 @@ bpy.ops.export_scene.gltf(
     export_texcoords=True,
     export_normals=True,
     export_materials='EXPORT',
+    export_image_format='JPEG',
+    export_jpeg_quality=85,
 )
 print("Exported industrial steel rig:", glb_out, "size:", os.path.getsize(glb_out))
