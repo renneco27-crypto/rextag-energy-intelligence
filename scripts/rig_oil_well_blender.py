@@ -242,31 +242,36 @@ add_cylinder("SaddleCollar", obj_beam, Vector((0, 0, 0)), radius=0.032, depth=0.
 
 # 1b. Smooth Sculpted CNC-Machined Curved Horsehead (replaces bumpy/notched Meshy horsehead!)
 def make_sculpted_horsehead(parent, piv_beam, mat_face, mat_body):
-    # In world space, walking beam ends at x = -0.54, z in [0.43, 0.54].
-    # Horsehead curves smoothly along a circular arc centered at piv_beam (-0.16, 0, 0.422), radius R = 0.555!
-    # Arc sweeps from angle -28 deg (bottom tip at z ~ 0.16) to +25 deg (top crest at z ~ 0.66)
+    # High-poly curved CNC horsehead with deeply INDENTED side pockets + raised outer steel rim + internal radial ribs!
     bm = bmesh.new()
     R_arc = 0.555
-    n_arc = 28
-    # Local coordinates relative to piv_beam = (0, 0, 0)
-    # Front curved arc points (x = -R*cos(a), z = R*sin(a))
+    n_arc = 44
     pts = []
     for i in range(n_arc):
         a = math.radians(-27.0) + (i / (n_arc - 1)) * math.radians(52.0)
         pts.append(Vector((-R_arc * math.cos(a), 0.0, R_arc * math.sin(a))))
-    # Smoothly taper back into the truss front chord (x = -0.345) so horsehead & truss are physically welded with zero gap!
     pts.append(Vector((-0.345, 0.0, 0.122)))
     pts.append(Vector((-0.345, 0.0, 0.002)))
 
-    half_y = 0.044
+    half_y = 0.048
     vf = [bm.verts.new(Vector((p.x, -half_y, p.z))) for p in pts]
     vb = [bm.verts.new(Vector((p.x, +half_y, p.z))) for p in pts]
-    bm.faces.new(vf)
-    bm.faces.new(list(reversed(vb)))
+    f_front = bm.faces.new(vf)
+    f_back  = bm.faces.new(list(reversed(vb)))
     n = len(pts)
     for i in range(n):
         j = (i + 1) % n
         bm.faces.new([vf[i], vf[j], vb[j], vb[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+    # INDENT BOTH SIDE FACES INWARD (18mm deep recessed pocket with thick raised curved steel rim flange!)
+    bmesh.ops.inset_individual(
+        bm,
+        faces=[f_front, f_back],
+        thickness=0.024,
+        depth=-0.018,
+        use_even_offset=True,
+    )
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
     me = bpy.data.meshes.new("Horsehead_Mesh")
@@ -275,9 +280,26 @@ def make_sculpted_horsehead(parent, piv_beam, mat_face, mat_body):
     hh = bpy.data.objects.new("Horsehead", me)
     bpy.context.collection.objects.link(hh)
     hh.data.materials.append(mat_face)
-    shade_smooth_bevel(hh, bevel_w=0.010, segs=4)
+    shade_smooth_bevel(hh, bevel_w=0.0055, segs=3)
     hh.parent = parent
     hh.location = Vector((0, 0, 0))
+
+    # Internal radial forged steel reinforcing ribs & recessed bolts inside BOTH indented side pockets
+    for side, y_in in [("L", -0.032), ("R", +0.032)]:
+        for rib_ang, rib_tag in [(math.radians(-14), "Bot"), (math.radians(10), "Top")]:
+            bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0))
+            rib = bpy.context.active_object
+            rib.name = f"HH_Rib_{side}_{rib_tag}"
+            rib.scale = (0.145, 0.014, 0.013)
+            bpy.ops.object.transform_apply(scale=True)
+            rib.data.materials.append(mat_body)
+            shade_smooth_bevel(rib, bevel_w=0.002, segs=2)
+            rib.parent = parent
+            rib.location = Vector((-0.465, y_in, 0.062 + math.sin(rib_ang) * 0.09))
+            rib.rotation_euler = (0.0, -rib_ang, 0.0)
+        # 2 machined chrome flange bolts sitting neatly inside the indented side pocket
+        for bx, bz in [(-0.49, 0.14), (-0.49, -0.02)]:
+            add_cylinder(f"HH_PocketBolt_{side}_{int((bz+1)*100)}", parent, Vector((bx, y_in + (0.006 if y_in > 0 else -0.006), bz)), radius=0.0065, depth=0.012, rot_euler=(math.pi/2, 0, 0), mat=mat_chrome, bevel_w=0.0015)
 
     # Solid forged Steel Weld Block + Gusset Flanges welding the horsehead seamlessly onto the X-cross steel truss!
     add_box("HH_WeldBlock", parent, Vector((-0.365, 0.0, 0.062)), (0.068, 0.104, 0.128), mat_body, bevel_w=0.004)
