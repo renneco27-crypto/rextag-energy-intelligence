@@ -1118,11 +1118,11 @@ const Fx = Math.PI / 180;
           this._reenterInit = true;
           this.camPos.copy(a.s1[0].pos).multiplyScalar(this.zoomK);
           this.camUp.set(0, 1, 0);
-          this.camLook.set(0, 2.35, 0);
+          this.camLook.set(0, 4.95, 0);
         }
         this.tgtPos.copy(a.s1[0].pos).multiplyScalar(this.zoomK);
         if (this.reenterPhase === 1) {
-          this.tgtLook.set(0, 1.15, 0);
+          this.tgtLook.set(0, 3.25, 0);
         } else {
           this.tgtLook.copy(a.s1[0].look);
         }
@@ -1488,14 +1488,32 @@ const Fx = Math.PI / 180;
           this._reenterInit = true;
           this.camPos.copy(this.K.s1[0].pos).multiplyScalar(this.zoomK);
           this.camUp.set(0, 1, 0);
-          this.camLook.set(0, 2.35, 0);
+          this.camLook.set(0, 4.95, 0);
         }
         this.tgtPos.copy(this.K.s1[0].pos).multiplyScalar(this.zoomK);
-        this.tgtLook.set(0, this.reenterPhase === 1 ? 1.15 : this.K.s1[0].look.y, 0);
+        this.tgtLook.set(0, this.reenterPhase === 1 ? 3.25 : this.K.s1[0].look.y, 0);
         this.tgtFov = this.K.s1[0].fov;
         this.heroTurbine.visible = false;
         this.starMesh.visible = true;
         this.starMat.opacity = this.reenterPhase === 1 ? 0 : 1;
+        this.canvas.style.opacity = '1';
+      } else if (this.active === 's5' || this.active === 's7' || this.active === 's8') {
+        const _s8El = document.getElementById('s8');
+        const _s8Enter = _s8El
+          ? zx((window.innerHeight * 0.92 - _s8El.getBoundingClientRect().top) / (window.innerHeight * 0.52))
+          : 0;
+        const _eSmooth = Bx(_s8Enter);
+        this.canvas.style.opacity = _eSmooth.toFixed(3);
+        if (_s8Enter > 0.01) {
+          this.heroTurbine.visible = true;
+          this.heroTurbine.position.copy(this.layerCenter);
+          this.heroTurbine.scale.setScalar(1.35 * (0.86 + 0.14 * _eSmooth));
+          this.tgtPos.copy(this.K.s8[0].pos).multiplyScalar(this.zoomK);
+          this.tgtLook.copy(this.K.s8[0].look);
+          this.tgtFov = this.K.s8[0].fov;
+        }
+      } else {
+        this.canvas.style.opacity = '1';
       }
       if (this.heroTurbine.visible) {
         this.heroTurbine.userData.lean.rotation.y += e * 0.35;
@@ -4899,8 +4917,6 @@ const Fx = Math.PI / 180;
           className: 'fixed inset-0 pointer-events-none',
           style: {
             zIndex: rp > 0 ? 40 : 10,
-            opacity: p.section === 's5' && rp === 0 ? 0 : 1,
-            transition: 'opacity 0.4s ease',
           },
         }),
         (0, B.jsx)(Kx, {
