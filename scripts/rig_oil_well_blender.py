@@ -254,9 +254,9 @@ def make_sculpted_horsehead(parent, piv_beam, mat_face, mat_body):
     for i in range(n_arc):
         a = math.radians(-27.0) + (i / (n_arc - 1)) * math.radians(52.0)
         pts.append(Vector((-R_arc * math.cos(a), 0.0, R_arc * math.sin(a))))
-    # Smoothly taper back to the walking beam nose (local x = -0.375, z = +0.115 down to +0.008)
-    pts.append(Vector((-0.375, 0.0, 0.118)))
-    pts.append(Vector((-0.375, 0.0, 0.005)))
+    # Smoothly taper back into the truss front chord (x = -0.345) so horsehead & truss are physically welded with zero gap!
+    pts.append(Vector((-0.345, 0.0, 0.122)))
+    pts.append(Vector((-0.345, 0.0, 0.002)))
 
     half_y = 0.044
     vf = [bm.verts.new(Vector((p.x, -half_y, p.z))) for p in pts]
@@ -279,9 +279,15 @@ def make_sculpted_horsehead(parent, piv_beam, mat_face, mat_body):
     hh.parent = parent
     hh.location = Vector((0, 0, 0))
 
-    # Machined welded gusset plates joining horsehead seamlessly into the hollow X-cross truss beam
-    for side, yoff in [("L", -0.045), ("R", +0.045)]:
-        add_box(f"HH_WeldCollar_{side}", parent, Vector((-0.382, yoff, 0.062)), (0.048, 0.014, 0.132), mat_body, bevel_w=0.003)
+    # Solid forged Steel Weld Block + Gusset Flanges welding the horsehead seamlessly onto the X-cross steel truss!
+    add_box("HH_WeldBlock", parent, Vector((-0.365, 0.0, 0.062)), (0.068, 0.104, 0.128), mat_body, bevel_w=0.004)
+    # Upper & lower welded gusset caps locking into top/bottom chords
+    add_box("HH_WeldCapTop", parent, Vector((-0.355, 0.0, 0.122)), (0.088, 0.108, 0.018), mat_face, bevel_w=0.003)
+    add_box("HH_WeldCapBot", parent, Vector((-0.355, 0.0, 0.004)), (0.088, 0.108, 0.018), mat_face, bevel_w=0.003)
+    # 4 machined weld bolts on each side of the flange collar
+    for side, yoff in [("L", -0.054), ("R", +0.054)]:
+        for bz in [0.028, 0.096]:
+            add_cylinder(f"WeldBolt_{side}_{int(bz*100)}", parent, Vector((-0.365, yoff, bz)), radius=0.007, depth=0.014, rot_euler=(math.pi/2, 0, 0), mat=mat_chrome, bevel_w=0.0015)
 
     # HOLLOW X-CROSS STEEL BRIDGE-TRUSS WALKING BEAM (replaces plastic-wrapped Meshy beam!)
     # Runs from horsehead weld (-0.375) across Samson pivot (0.0) to equalizer tail (+0.525)
