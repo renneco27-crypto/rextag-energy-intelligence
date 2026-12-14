@@ -1115,25 +1115,20 @@ const Fx = Math.PI / 180;
         if (!this._reenterInit) {
           this._reenterInit = true;
           this.camPos.copy(a.s1[0].pos).multiplyScalar(this.zoomK);
-          this.camLook.set(0, 3.25, 0);
+          this.camUp.set(0, 1, 0);
+          this.camLook.set(0, 2.35, 0);
         }
         this.tgtPos.copy(a.s1[0].pos).multiplyScalar(this.zoomK);
         if (this.reenterPhase === 1) {
-          this.tgtLook.set(0, 1.55, 0);
+          this.tgtLook.set(0, 1.15, 0);
         } else {
           this.tgtLook.copy(a.s1[0].look);
         }
         this.tgtFov = a.s1[0].fov;
         this.starMesh.visible = true;
         this.starMat.opacity = this.reenterPhase === 1 ? 0 : 1;
-        this.oilRigs.forEach((o) => {
-          o.visible = false;
-        });
       } else {
         this._reenterInit = false;
-        this.oilRigs.forEach((o) => {
-          o.visible = true;
-        });
         this.tgtPos.copy(o.pos).lerp(l.pos, s).multiplyScalar(this.zoomK);
         this.tgtLook.copy(o.look).lerp(l.look, s);
         this.tgtFov = o.fov + (l.fov - o.fov) * s;
@@ -1168,7 +1163,9 @@ const Fx = Math.PI / 180;
         e.position.y = e.userData.baseY * (r === 's7' ? 1 : 0.15 + d * 0.85);
         e.material.opacity = r === 's7' ? 0 : 0.96;
       });
-      this.heroTurbine.visible = false;
+      this.heroTurbine.visible = !this.reenterOrbital && (r === 's7' || r === 's8');
+      const _drop = r === 's8' ? (1 - Bx(Vx(i, 0, 0.25))) * 1.35 : 0;
+      this.heroTurbine.position.copy(this.layerCenter).addScaledVector(this.UP, _drop);
       const p = r === 's8' ? 1 - Vx(i, 0.65, 1) * 0.35 : 1;
       this.heroTurbine.scale.setScalar(p * 1.35);
       this.lines.forEach((e) => {
@@ -1357,7 +1354,7 @@ const Fx = Math.PI / 180;
         fl.tex.needsUpdate = true;
       }
       const a =
-        this.active === 's1'
+        this.reenterOrbital || this.active === 's1'
           ? 0
           : this.active === 's2'
             ? Vx(this.localT || 0, 0.68, 1) * 0.88
@@ -1504,7 +1501,9 @@ const Fx = Math.PI / 180;
       }
       const l = new Rp(0, 1, 0);
       let c = 0;
-      if (this.active === 's3') {
+      if (this.reenterOrbital) {
+        c = 0;
+      } else if (this.active === 's3') {
         c = Bx(this.localT || 0);
       } else if (['s4', 's5', 's6', 's7'].includes(this.active)) {
         c = 1;
@@ -4469,8 +4468,8 @@ const Fx = Math.PI / 180;
       id: 's8',
       ref: t,
       'data-testid': 'scene-08-pull-back-cta',
-      className: 'relative pointer-events-none',
-      style: { zIndex: 20, marginTop: '-92vh', background: 'transparent' },
+      className: 'relative',
+      style: { zIndex: 20, background: 'transparent' },
       children: [
         (0, B.jsx)('div', {
           style: {

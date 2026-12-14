@@ -15,16 +15,6 @@
     color: #111318;
     font-family: 'Onest', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
-    transition: background 0.6s cubic-bezier(0.2, 0, 0, 1);
-  }
-  body.is-obsidian {
-    background: #080A0E;
-  }
-  body.is-obsidian .callout,
-  body.is-obsidian svg.leaders {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s cubic-bezier(0.2, 0, 0, 1);
   }
   canvas {
     position: absolute;
@@ -320,14 +310,16 @@
     }
   }
 
+  var targetDropY = 0;
+  var curDropY = 0;
   window.addEventListener('message', function (ev) {
     if (ev.data && ev.data.type === 'RX_RIG_GLB' && ev.data.buf) {
       loadGlbBuffer(ev.data.buf, ev.data.env);
     }
     if (ev.data && ev.data.type === 'RX_RIG_SCROLL') {
-      // Scroll past 46% of panel -> Tony Stark combine + impact recoil; past 58% -> obsidian mode for #s8
-      setExplodeState(ev.data.p >= 0.46 ? 0.0 : 1.0);
-      document.body.classList.toggle('is-obsidian', ev.data.p >= 0.58);
+      // Scroll past 44% -> Tony Stark combine + impact recoil; past 68% -> rig descends down into #s8
+      setExplodeState(ev.data.p >= 0.44 ? 0.0 : 1.0);
+      targetDropY = ev.data.p >= 0.68 ? -((ev.data.p - 0.68) / 0.32) * 2.1 : 0;
     }
   });
   try { window.parent.postMessage({ type: 'RX_RIG_READY' }, '*'); } catch (_) {}
@@ -380,7 +372,8 @@
     recoilRotVel.addScaledVector(recoilRot, -rStiff * dt).addScaledVector(recoilRotVel, -rDamp * dt);
     recoilRot.addScaledVector(recoilRotVel, dt);
 
-    rigRoot.position.copy(recoilPos);
+    curDropY += (targetDropY - curDropY) * Math.min(1, dt * 8);
+    rigRoot.position.set(recoilPos.x, recoilPos.y + curDropY, recoilPos.z);
     rigRoot.rotation.set(rotX + recoilRot.x, rotY + recoilRot.y, recoilRot.z);
     rigRoot.updateMatrixWorld(true);
 
