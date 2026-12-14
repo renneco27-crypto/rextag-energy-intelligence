@@ -1112,6 +1112,11 @@ const Fx = Math.PI / 180;
       const o = a[r][0];
       const l = a[r][1];
       if (this.reenterOrbital) {
+        if (!this._reenterInit) {
+          this._reenterInit = true;
+          this.camPos.copy(a.s1[0].pos).multiplyScalar(this.zoomK);
+          this.camLook.set(0, 3.25, 0);
+        }
         this.tgtPos.copy(a.s1[0].pos).multiplyScalar(this.zoomK);
         if (this.reenterPhase === 1) {
           this.tgtLook.set(0, 1.55, 0);
@@ -1121,7 +1126,14 @@ const Fx = Math.PI / 180;
         this.tgtFov = a.s1[0].fov;
         this.starMesh.visible = true;
         this.starMat.opacity = this.reenterPhase === 1 ? 0 : 1;
+        this.oilRigs.forEach((o) => {
+          o.visible = false;
+        });
       } else {
+        this._reenterInit = false;
+        this.oilRigs.forEach((o) => {
+          o.visible = true;
+        });
         this.tgtPos.copy(o.pos).lerp(l.pos, s).multiplyScalar(this.zoomK);
         this.tgtLook.copy(o.look).lerp(l.look, s);
         this.tgtFov = o.fov + (l.fov - o.fov) * s;
@@ -4457,8 +4469,8 @@ const Fx = Math.PI / 180;
       id: 's8',
       ref: t,
       'data-testid': 'scene-08-pull-back-cta',
-      className: 'relative',
-      style: { zIndex: 20, background: '#080A0E' },
+      className: 'relative pointer-events-none',
+      style: { zIndex: 20, marginTop: '-92vh', background: 'transparent' },
       children: [
         (0, B.jsx)('div', {
           style: {
@@ -4487,6 +4499,8 @@ const Fx = Math.PI / 180;
               borderBottom: '1px solid rgba(255,255,255,0.14)',
               padding: '56px 24px',
               position: 'relative',
+              background:
+                'radial-gradient(ellipse at center, rgba(8,10,14,0.62) 0%, rgba(8,10,14,0.18) 70%, transparent 100%)',
             },
             children: [
               (0, B.jsx)('p', {
@@ -4531,6 +4545,7 @@ const Fx = Math.PI / 180;
                   justifyContent: 'center',
                   gap: '24px',
                   flexWrap: 'wrap',
+                  pointerEvents: 'auto',
                 },
                 children: [
                   (0, B.jsx)('a', {
@@ -4579,6 +4594,7 @@ const Fx = Math.PI / 180;
           style: {
             position: 'relative',
             zIndex: 30,
+            pointerEvents: 'auto',
             background: '#F5F4F0',
             color: '#111318',
             padding: '56px 48px 40px',

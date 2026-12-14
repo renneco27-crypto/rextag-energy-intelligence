@@ -15,6 +15,16 @@
     color: #111318;
     font-family: 'Onest', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
+    transition: background 0.6s cubic-bezier(0.2, 0, 0, 1);
+  }
+  body.is-obsidian {
+    background: #080A0E;
+  }
+  body.is-obsidian .callout,
+  body.is-obsidian svg.leaders {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.2, 0, 0, 1);
   }
   canvas {
     position: absolute;
@@ -315,8 +325,9 @@
       loadGlbBuffer(ev.data.buf, ev.data.env);
     }
     if (ev.data && ev.data.type === 'RX_RIG_SCROLL') {
-      // Scroll past 48% of panel -> Tony Stark combine + impact recoil; scroll back up -> deglove
-      setExplodeState(ev.data.p >= 0.48 ? 0.0 : 1.0);
+      // Scroll past 46% of panel -> Tony Stark combine + impact recoil; past 58% -> obsidian mode for #s8
+      setExplodeState(ev.data.p >= 0.46 ? 0.0 : 1.0);
+      document.body.classList.toggle('is-obsidian', ev.data.p >= 0.58);
     }
   });
   try { window.parent.postMessage({ type: 'RX_RIG_READY' }, '*'); } catch (_) {}
