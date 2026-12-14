@@ -1504,13 +1504,27 @@ const Fx = Math.PI / 180;
             .copy(this.layerCenter)
             .addScaledVector(this.UP, _enterDrop);
           this.heroTurbine.scale.setScalar(1.35);
-          // Exact same orientation as rig_disassembly.html (I = -TAN already faces camera)
-          this.heroTurbine.userData.lean.rotation.y = -0.42;
+          // Smooth ice-like glide rotation starting from exact -0.42 seam orientation
+          if (this._s8IceRot === undefined) {
+            this._s8IceRot = -0.42;
+            this._s8IceVel = 0.16;
+          }
+          if (_eSmooth > 0.35) {
+            this._s8IceVel += (0.18 - this._s8IceVel) * Math.min(1, e * 1.2) + (this.mouseVX || 0) * 1.8;
+            this._s8IceVel *= Math.pow(0.965, e * 60);
+            this._s8IceRot += this._s8IceVel * e;
+          } else {
+            this._s8IceRot = -0.42;
+            this._s8IceVel = 0.16;
+          }
+          this.heroTurbine.userData.lean.rotation.y = this._s8IceRot;
           this.tgtPos.copy(this.K.s8[0].pos).multiplyScalar(this.zoomK);
           this.tgtLook.copy(this.K.s8[0].look);
           this.tgtFov = this.K.s8[0].fov;
         } else {
           this.heroTurbine.visible = false;
+          this._s8IceRot = -0.42;
+          this._s8IceVel = 0.16;
         }
       } else {
         this.heroTurbine.visible = false;
